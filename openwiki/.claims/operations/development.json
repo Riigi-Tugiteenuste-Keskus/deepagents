@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a99fce307c6bd673b1f28708a93bd8f734339d848b4b3dd289bf6064bb26422e",
+  "pageVersion": "sha256:fccc93edcfa544c8c93c957364229e61fc2df66504d939efdce7cbfe67a883b3",
   "claims": [
     {
       "id": "claim_a64f733f2f92431a84333168dbfe4826",
@@ -24,7 +24,7 @@
     },
     {
       "id": "claim_3d6ad2f492d94c51b3a6f13cfaa8e273",
-      "statement": "Package make targets invoke tooling through uv run and export UV_FROZEN = true so a stale lockfile fails the run instead of being silently updated; make test runs unit tests offline (--disable-socket) and in parallel (-n auto) with coverage.",
+      "statement": "The deepagents package Makefile invokes tooling through uv run and exports UV_FROZEN = true so a stale lockfile fails the run instead of being silently updated; make test runs unit tests offline (--disable-socket) and in parallel (-n auto) with coverage.",
       "evidence": [
         {
           "resource": "repo://libs/deepagents/Makefile#L5-L23",
@@ -62,11 +62,11 @@
     },
     {
       "id": "claim_4a0fef756f594209901908160d4144b9",
-      "statement": "The release-please-managed manifest records independent current release baselines: libs/deepagents 0.7.13, libs/acp 0.0.11, libs/code 0.1.67, libs/talon 0.0.7, daytona 0.0.8, modal 0.0.6, runloop 0.0.7, vercel 0.0.2, and quickjs 0.3.7.",
+      "statement": "The release-please-managed manifest records independent current release baselines: libs/deepagents 0.7.13, libs/acp 0.0.11, libs/code 0.1.68, libs/talon 0.0.8, daytona 0.0.8, modal 0.0.6, runloop 0.0.7, vercel 0.0.2, and quickjs 0.3.7.",
       "evidence": [
         {
           "resource": "repo://.release-please-manifest.json#L1-L10",
-          "version": "repo-lines-v1:sha256:5e11592e78365e8b4ff0a5c578e99b98e334ddcf948889bea3461b1fb5b8a734:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNjlhNWVjYTI2YzRjODcxYTg1ZmE1ZDU0MmMzZGIwMGQ1NTg1OTE3NmEyZjczY2Y4NjRlMjdhYWFkZjMzNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "version": "repo-lines-v1:sha256:238a728d20b545d5309ef11af98e94cdae485e9018d26aecb50991c2d4864be2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNjlhNWVjYTI2YzRjODcxYTg1ZmE1ZDU0MmMzZGIwMGQ1NTg1OTE3NmEyZjczY2Y4NjRlMjdhYWFkZjMzNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
     },
@@ -299,10 +299,70 @@
           "version": "repo-lines-v1:sha256:3cbc8ca5aef2cc6f2dacc6e986c472d823b9e864857b30dafaa9989bc10842f5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjEwZGQxZGEwMDhiMDdhZmZhMzViYmUyMTdhYWU4Zjg1ZDUwNDBiZWYxYjk2YjJkOTdlODJlOGExMzY2ZDZhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY2MGM5N2QwMGZmNDIwZDYwN2U1ZmVlNTdhMTljMzNkNjJkZTJiMThlMzI2ZjdjM2U3NGYxNDA5OTI4MGMxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGZiMjk5ZDQyNmRhZTc0MmFmOWViYzY2NzFmYmE5ZTI1ODkwMzZiN2E2ZjBlOTdiMmVkOTY3NTI2YWI4MTQwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWM0NmU5OTc2MjMxNDMxYzY5Yzk1MTk2YzgwMjRkOTUzNTMzOGI5MjFmNzg2MmE4MzAzOGVhNWY3OGU5ZDRkYiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_d1517c0f96224ebb89d1f27587fef40d",
+      "statement": "The pre-push branch-name hook enforces <github-username>/<scope>/<short-description> for ordinary branches, resolves the username from git configuration, GitHub CLI, or email, and permits explicit bypasses; its pre-commit integration cannot fully inspect multi-ref pushes or pushes with no new commits, which server-side checking covers.",
+      "evidence": [
+        {
+          "resource": "repo://.githooks/pre-push#L2-L39",
+          "version": "repo-lines-v1:sha256:f8bd81c8521781dc327c56233811198b98c24a16bad4ad24da19a095a830daa2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZDNhMWY1MGRmZjVlMGE3NjRjZmYwZDRlODQzNTQ0OWIzYWRlYWVkOTRlMTAxMTk2ZDY2NTQyYjNiYWI4MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MjlkODU0YmI5NzVlYWJlZDRkNTdkZTI0N2U5NTAzMmRmYzM4NzgyZTYwODZhYzVmNGNlMzdkZWNmOWE3ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExOTg0ZjI4NTg4NzhjMzQwMjJjYzU0NDQ0NjVjNGY1NjczYTE0ZGVhNGE1N2E1NmRiZTdmOTA2M2E2ODQwYzgifQ"
+        },
+        {
+          "resource": "repo://.githooks/pre-push#L201-L251",
+          "version": "repo-lines-v1:sha256:cef1bb5ac13e8483fa576dbd93273cebb2a9dcd486442a7febfae298c54789a2:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZDEzMmE1NGVkYzVmOTBlNGU2ZmYyOGMyZmZmNzMwODJkMTYyMGQ4MjBkMTI5NGFjMWUwZGI4ZjQ1NzM1YWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1NDZiM2IwYmUyMDNhNzEyOGIzNzU0NDgyODkxYTdhY2I4M2ZkYWVjYmUzY2ExN2E0YmIwOThkNjdkNzQ4YTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhMTM3YWMzZGNkMGQ4YzFjZTQ3ZjEzMGU5ODU4NWVkNGNiYjMxNzgwMmIwNDg0YmNkZGYxNGJmOTQ5ZDBhOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.githooks/pre-push#L62-L150",
+          "version": "repo-lines-v1:sha256:e11cbae5baea2694fb3a8dc1c828b986aa98deda0e9f0004036944bf84e962da:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2MGQxZDdiNDMyYzMyODQyNjgxMGE5MWI3MjVkYzI0NDYwMTRjYjA3OWQ0MzdiZTM5NTg4YjgzOTIzYmVlOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjZmM2YWYxNzhlNTVjNjZhODhhMGY5NDg0OGMwNzNmYWYyYjMwZDc0OWRmNGRkNzlmOWNhZDA4YzVhMmFkMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhYTYzODNjZjcwZGZkZmU0YWIxM2FmNzFjMTViYTAzMjM3NGM3NDJhODNhOTI1ZDhlMGIwYmUwM2EzYmRmOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmYjNmMGRlYzY1MTEwZmQxMzExYzBiNjQ3NTlmZDQwNmUxNmM4YWQ5M2NiNDAyZmJjNzRjMzA5MDVlNmUzM2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0481613b5110400d9c8698fefcce2534",
+      "statement": "The libs-level Makefile discovers library and partner Makefiles for lint and format, includes example projects for lock operations, and uses Python 3.14 only for ACP lock resolution and 3.12 for other package locks.",
+      "evidence": [
+        {
+          "resource": "repo://libs/Makefile#L1-L14",
+          "version": "repo-lines-v1:sha256:3990e0533989ac53fec07b570e61f045ead5c0f8d41e1b5db2a3f670b0cc3d63:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MjY5MWU3MWU3ZmM4YTU0MjJmYmNlYjVhYTU1OTg3YjlkMWM5NWFlZmIyODBjZjEwNzU2ZDE4NTgzZTNmNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmZmE5ZTA2MTIzNjFlMTkxY2YwNDgyYTg2MTRmYTA0ZTQxYzRkZDc0ZTM4MzljMzI0MGJhMGNjYjE2ODgyNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNjM0NjAyNzhhZGRmMjI3MTMyZmNjNWE4YjZkOWI2ZWJmMjAwZjFiNWEwOGQwNzQwNWY1Y2IwY2E0N2I5YWEifQ"
+        },
+        {
+          "resource": "repo://libs/Makefile#L24-L53",
+          "version": "repo-lines-v1:sha256:38b8a7b309684d706ee21b486afead2084f2488fd1dcf93b9a2fdc35e46410bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NTlmMzA3NTM0YzBhN2ZkODlhNTAwODljN2NmZmEyZTQxMmI3YTg3ZGYxNWM4ZGM3NjcyNGY0MDUyOWY1ODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmZTA0MzNkNzgwYjgwNzY4OThiYjNkNjk1N2NlODA4ZDY1ODA2YmEzNmNkNzIzYTk4ZTgwY2YwMGNhMmQ3ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiMTI0YTkxZThhYzUxMWIwMGNlZmNkYzhlOTcxZWNmNWIzZGVkNDNmYjA4NWYxNWE1YmY1ZjExMDg4MmJmZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5YmY4MjgwMGMxOTVhZTEwZGM5ZDBlYmQ3OGRhOTM0ZDMyOGFmZWZkY2M4Mzg2ZWRhY2IxMDk2NTJhNjlkMGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e596ed3f54043c5a7adace74dcc0606",
+      "statement": "Release-please uses draft, separate release PRs and skips its own GitHub release creation; all managed packages use pre-1.0 bump rules, and generated tags include the component with == but no v prefix.",
+      "evidence": [
+        {
+          "resource": "repo://release-please-config.json#L1-L5",
+          "version": "repo-lines-v1:sha256:48cace74b7ba54c2fb2dac7f9a9fe3f821928c4112169bb7f3cb361d850d5430:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODA3ZmIzYTI4MGUyM2M3NjAxMzMyNDA4NjE3YjJlNjNlYWRkMzY2ODRiNWQxZGI4YzYwYmRmM2RlYzVjOGE3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc1MjgwNDhkZTMxMjJkYmJmN2RkYzlhM2RjYzA5MmNjYTE4ZWUxMmNlOTYyZTlkNTU3NzQ2YTEwMGVjODNiMCJ9"
+        },
+        {
+          "resource": "repo://release-please-config.json#L194-L196",
+          "version": "repo-lines-v1:sha256:3ba339e8b3d0b4c53af69116b02754dd0d5f2138b8406f3052131d870f30d4be:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTRhN2NkZTliMTI1MzBjMjc0MjQxMTdmZmJkNTFhM2NjMGU5M2IxZjcxNWI5ZTM4ZmI3ZTQxMTY5ZjQzMmY4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjYxMGM4ZDEzOGE1ZjJlNzA4OWUzOTU4MmRkNTI1Yjg4MjY2YTgyM2NlOTRhNGNhNjU0MDgxMTgwOWQyODY3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2EyZWJmY2QzMTA2ZDU1ZDlmNWVmODY3MGVmOTkxZjk5YTJhOTBhMTJmODdmMTZhOTQwNjFkYjUwNGMzYWY5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://release-please-config.json#L58-L71",
+          "version": "repo-lines-v1:sha256:64a32f2ebc4e12e0a575c704b6ed1afe995255741b53d6e81c282972e11d79c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MTBmNjAwMjA2NGM0ZjRlMjA2NDMzNDk0YWFjYzg0YTYzZmU2YTA4YjQ1NjNlNTdjN2IxNDA2MmUzYWJlZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MjIzOWIxYmQ4MmI4NWVkNTBjMThhYmU2YjhlOTk3ODc1NWRhYzZmZDgwNDA5MjRjOGE4ODBjNTJmMDY1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhYTVhYzYxOTZlYmNiNDFkNGE2ZWYwZjY0YTBjNGM3Y2NjMTViMzIxZmE2MmE0MmFhZDRkODA1OWJhYWRjZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjZDdjNzQ0NGZiYjUwZmU3NmNhMDY0ZTE4OGQxYmJiZWE4ZGQyZjcxYjhlNGVhYzUyZDJhMWFhMmUzM2Q4NWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b9dd64132434020915fd504c74278c2",
+      "statement": "For a new release-please-managed package starting at source version 0.0.1, the manifest baseline must be 0.0.0 so release-please proposes the first release as 0.0.1 rather than treating it as released and proposing 0.0.2.",
+      "evidence": [
+        {
+          "resource": "repo://.github/RELEASING.md#L236-L242",
+          "version": "repo-lines-v1:sha256:195fc86d7fbdf369a978fb6863fcdabf68e0c28a6514a0c689f7924f58517497:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmI3YmIzYWRlMDAzMjdkMDRlMjYzNTI1ZGFhMzU0MzdhNTE4MDU3ZGNkNWFhOTlmMDMyZTFmNTk4YWVlZjBiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJmZTU0MzIxNmVjMDVhNDA4NGYyM2Y0YTJjNzA3MDI3N2M4NWZjOGI3NWU1OGEwNGYzMjNiNTFiNTkzYTUwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODgwOTE4YWM2NDMwNzA0MDMwMDQzMjc4YWJiMTY3MDAxYzY4MzQzZmM1YTNhZGY3ZjgyYjYxNjk1MjliODRhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTQxZGU5MzE1MzgyMWU4YTFhMzhkZDIzYWUyYWQxODgwYzA5MTI0YTM3YjJjNTIwZjJiNDNiZjAwMWVjOGY1ZiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.4.2",
-    "at": "2026-09-09T08:05:37.706Z"
+    "at": "2026-09-14T08:06:17.208Z"
   }
 }

@@ -1,11 +1,8 @@
 ---
 type: architecture pattern
-title: Middleware Stack and Customization Boundaries
-description: How create_deep_agent assembles and filters the ordered middleware stacks for a main agent and its subagents. Covers profile exclusions, caller insertion and replacement, state boundaries, and the distinction between middleware and ordinary tools.
+title: Middleware Stack and Extension Ordering
+description: How create_deep_agent assembles, filters, and extends ordered middleware stacks for the main agent and distinct subagent forms. Covers ordering, profile exclusions, state boundaries, context repair and compaction, and safe replacement points.
 tags: [middleware, deepagents, agent-construction, harness-profile, subagents, tool-surface]
-verified:
-  - by: openwiki/0.4.2
-    at: 2026-09-08T08:05:55.853Z
 sources:
   - id: openwiki-source-68ae2141dbec1e0915410ac3
     resource: repo://libs/ARCHITECTURE.md
@@ -21,16 +18,23 @@ sources:
     resource: repo://libs/deepagents/deepagents/middleware/_tool_exclusion.py
   - id: openwiki-source-e51c4102234507d1529a2440
     resource: repo://libs/deepagents/deepagents/middleware/async_subagents.py
+  - id: openwiki-source-13b8cea81b8a29f0950cc836
+    resource: repo://libs/deepagents/deepagents/middleware/patch_tool_calls.py
   - id: openwiki-source-114a1c7a58992fa867a94ef0
     resource: repo://libs/deepagents/deepagents/middleware/subagents.py
   - id: openwiki-source-f763e99e439a1356866a7aa4
     resource: repo://libs/deepagents/deepagents/middleware/summarization.py
   - id: openwiki-source-454da083c2cc29febd156c7e
     resource: repo://libs/deepagents/tests/unit_tests/middleware/test_subagent_middleware_init.py
-generated: { by: "openwiki/0.4.2", at: "2026-09-08T08:05:55.853Z" }
+  - id: openwiki-source-3dd6a4926b92ae499082a552
+    resource: repo://libs/deepagents/tests/unit_tests/test_middleware.py
+verified:
+  - by: openwiki/0.4.2
+    at: 2026-09-14T08:06:17.208Z
+generated: { by: "openwiki/0.4.2", at: "2026-09-14T08:06:17.208Z" }
 ---
 
-# Middleware Stack and Customization Boundaries
+# Middleware Stack and Extension Ordering
 
 `create_deep_agent()` is a harness assembler, not a separate agent runtime. It resolves the model and applicable `HarnessProfile`, constructs ordered `AgentMiddleware`, and passes the final main stack to LangChain's `create_agent()`, which owns the model/tool loop. The passed-through graph options include the system prompt, tools, response format, schemas, checkpointing, store, debugging, name, and cache. See [SDK construction and execution](/openwiki/architecture/sdk-construction-execution.md) for the runtime boundary.
 
@@ -73,7 +77,13 @@ The assembler also combines an explicit `state_schema` with middleware-contribut
 
 ### Context-management role
 
-The default summarization component is not merely a prompt addition. It can truncate old large tool arguments, compact history when configured thresholds are crossed, and retry through compaction after `ContextOverflowError`. Evicted history is offloaded to the configured backend and a private summarization event records the replacement summary and recovery path; an offload failure warns that older messages are unrecoverable. Its factory selects model-aware thresholds when profile information is available. See [context management](/openwiki/concepts/context-management.md).
+The default summarization component is not merely a prompt addition. For each model request it reconstructs the effective history from a prior summarization event, truncates old large tool-call arguments first when configured, then checks compaction thresholds and the input budget. A provider context-overflow error takes the same recovery path. If it compacts, it offloads the evicted history before creating a summary, replaces the request history with the summary plus preserved messages, and returns a private summarization event and session ID; the raw `state["messages"]` log remains intact. If offload fails, compaction still proceeds but warns that older messages are unrecoverable. The retry path sends at most one smaller request and raises `ContextOverflowError` for irreducible input. Its factory selects model-aware trigger, keep, and argument-truncation defaults. See [context management](/openwiki/concepts/context-management.md).
+
+### History repair before model work
+
+`PatchToolCallsMiddleware` follows summarization in the assembled core band, but it has a different lifecycle hook: `before_agent()`, not a model-call wrapper. At the start of an agent run it scans every `AIMessage` for valid and invalid tool calls whose IDs have no `ToolMessage`. For each dangling call it rewrites the message channel and inserts an error `ToolMessage` immediately after that AI message. Valid calls report that no result was recorded (for example after cancellation or interruption); invalid calls report malformed or truncated arguments. Calls that already have a result, calls without an ID, and histories with no dangling calls are left unchanged.
+
+This repair is present in the main, declarative-subagent, and general-purpose stacks because each explicitly appends `PatchToolCallsMiddleware`. It is **not** assembled inside a caller-supplied `CompiledSubAgent` runnable or a remote `AsyncSubAgent` graph: those are used or run remotely under their own construction boundaries. Do not rely on a parent stack to repair a supplied or remote child history; install equivalent middleware when that child needs the invariant.
 
 ## Caller middleware and profile exclusions
 
@@ -121,4 +131,4 @@ An `AsyncSubAgent` runs through Agent Protocol as a background task. `AsyncSubAg
 
 ## Safe changes and focused tests
 
-Ordering changes alter what the model sees and what tools can execute. Test assembled stacks, not only middleware constructors. Focus tests on replacement versus insertion, both exclusion passes, final request/tool-call filtering, protected-scaffolding and ambiguous-name failures, and coverage across main and general-purpose stacks. Also test the separate declarative, compiled, async, isolated, and fork paths—especially private-state treatment, fork prompt/history construction, recursive-delegation refusal, and the structured-response fallback. The unit suite exercises middleware-provided filesystem and `task` tools; graph tests cover profile exclusion behavior and subagent stack assembly.
+Ordering changes alter what the model sees and what tools can execute. Test assembled stacks, not only middleware constructors. Focus tests on replacement versus insertion, both exclusion passes, final request/tool-call filtering, protected-scaffolding and ambiguous-name failures, and coverage across main and general-purpose stacks. Test `PatchToolCallsMiddleware` with completed, missing, multiple, and invalid calls: its expected update replaces the whole message channel and adds error results only for unresolved IDs. Also test the separate declarative, compiled, async, isolated, and fork paths—especially private-state treatment, fork prompt/history construction, recursive-delegation refusal, and the structured-response fallback. `test_graph.py` covers profile exclusion behavior and subagent stack assembly; `test_middleware.py` exercises repair behavior directly.

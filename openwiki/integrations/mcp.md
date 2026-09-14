@@ -12,6 +12,8 @@ sources:
     resource: repo://libs/code/deepagents_code/client/launch/server_manager.py
   - id: openwiki-source-a97cce048cd7efd394ae7dca
     resource: repo://libs/code/deepagents_code/mcp_auth.py
+  - id: openwiki-source-216ca680d81dc35eb4d3e76e
+    resource: repo://libs/code/deepagents_code/mcp_config.py
   - id: openwiki-source-71cf5dd9cb185a031e8f6442
     resource: repo://libs/code/deepagents_code/mcp_login_service.py
   - id: openwiki-source-f6d553e7afdf54acac36e7d3
@@ -30,14 +32,16 @@ sources:
     resource: repo://libs/talon/deepagents_talon/mcp_config.py
   - id: openwiki-source-82cac27adeecff8a900a40fa
     resource: repo://libs/talon/deepagents_talon/mcp.py
+  - id: openwiki-source-df8e616d4a20b5878bc1a05e
+    resource: repo://libs/talon/tests/test_mcp_auth.py
   - id: openwiki-source-9b2c01939550b673ef6b4bed
     resource: repo://libs/talon/tests/test_mcp.py
   - id: openwiki-source-e2be45e59936bfba43c18816
     resource: repo://libs/talon/tests/unit_tests/test_mcp_config.py
-generated: { by: "openwiki/0.4.2", at: "2026-09-09T08:05:37.706Z" }
+generated: { by: "openwiki/0.4.2", at: "2026-09-14T08:06:17.208Z" }
 verified:
   - by: openwiki/0.4.2
-    at: 2026-09-09T08:05:37.706Z
+    at: 2026-09-14T08:06:17.208Z
 ---
 
 # MCP Integration
@@ -65,10 +69,11 @@ variable, malformed braced expression, or wrong field type is an error rather
 than a silently altered endpoint or secret. Talon consults `TalonConfig.env`
 before the process environment; dcode uses its active configuration environment.
 
-`auth: oauth` is a remote authentication choice. It cannot be combined with a
-static `Authorization` header. `allowedTools` and `disabledTools` are mutually
-exclusive non-empty lists of glob patterns; filtering recognizes both the
-server-prefixed tool name and its original name.
+In dcode, `auth: oauth` is a remote authentication choice and cannot be
+combined with a static `Authorization` header. Both implementations support
+`allowedTools` or `disabledTools`, but not both: each must be a non-empty list
+of glob patterns. Filtering recognizes both the server-prefixed tool name and
+its original name, so a Talon rule such as `read` can select `server_read`.
 
 ## dcode: discovery is also a trust decision
 
@@ -175,9 +180,14 @@ Talon rejects dangerous stdio environment variables including `LD_PRELOAD`,
 Talon uses interceptors to bind authorization to the exact LangGraph tool-call
 ID and to normalize arguments: optional string-like arguments supplied as `""`
 are omitted, but required values and explicitly non-string fields are retained.
-Its OAuth credentials are distinct from dcode's, stored below
-`~/.deepagents/mcp-tokens` with a server-name/URL-hash filename, a `0700`
-directory, and atomic `0600` token files.
+The outer protocol-error interceptor converts an MCP JSON-RPC error into an
+error tool result containing the server, tool, error code, and message; it
+intentionally drops the server-controlled `data` payload, while cancellation
+continues to propagate. Its OAuth credentials are distinct from dcode's, stored
+below `~/.deepagents/mcp-tokens` with a server-name/URL-hash filename, a `0700`
+directory, and atomic `0600` token files. Token updates are serialized; a token
+refresh that omits `refresh_token` retains the previously stored one, whereas a
+fresh authorization records the new grant rather than carrying one forward.
 
 `MCPToolProvider` adds Talon management capabilities alongside loaded MCP tools:
 
@@ -246,11 +256,13 @@ filesystem or shell capability.
 `update_mcp_server` adds, replaces, or removes one complete server definition.
 It requires the expected revision, validates the narrow supported schema without
 resolving environment variables or contacting a server, and can retain a prior
-literal by placing `<redacted>` in the same field. It takes a POSIX lock, rejects
-symlink and non-regular reads, atomically replaces the file, and schedules a
-refresh only after a successful write. A stale revision returns a conflict, and
-validation, I/O, and malformed-file errors return generic messages that do not
-leak stored strings. With `DEEPAGENTS_TALON_MCP_CONFIG_AUTO_APPROVE=true`, an
+literal by placing `<redacted>` in the same field. Fields outside that managed
+schema are hidden from the model and preserved from the prior server definition
+on an update. It takes a POSIX lock, rejects symlink and non-regular reads,
+atomically replaces the file, and schedules a refresh only after a successful
+write. A stale revision returns a conflict, and validation, I/O, and
+malformed-file errors return generic messages that do not leak stored strings.
+With `DEEPAGENTS_TALON_MCP_CONFIG_AUTO_APPROVE=true`, an
 update that restores a redacted literal may change only tool filters; changing
 any other managed setting is rejected so a hidden value cannot be redirected.
 Otherwise configuration writes are approval-sensitive in the Talon runtime;
@@ -264,10 +276,11 @@ command launch or credentials sent to a remote URL.
 The dcode tests cover OAuth/header exclusion, login behavior, project policy and
 fingerprint gating, plugin composition, per-server failure isolation, annotations,
 and persistent session cleanup/reconfiguration. Talon tests cover its standard
-path, timeout/failure status isolation, OAuth-channel binding and callback
-validation, optional-empty argument normalization, refresh races and cancellation,
-redacted reads, revision conflicts, symlink protection, atomic-write failure, and
-concurrent configuration updates.
+path, timeout/failure status isolation, allowlist filtering, OAuth-channel binding
+and callback validation, protocol-error redaction, optional-empty argument
+normalization, refresh races and cancellation, token-refresh retention, redacted
+reads, preservation of unmanaged fields, revision conflicts, symlink protection,
+atomic-write failure, and concurrent configuration updates.
 
 ## Related pages
 

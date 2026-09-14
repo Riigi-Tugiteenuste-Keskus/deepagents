@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:683adf9a41f2e8df1a78b43560ee0e068c3c14b7ea136ebbfab23e1350bc8053",
+  "pageVersion": "sha256:a8af8d08ce5e289226a44f813af71b2731ee377d3f83d19b51b960c1f4f78538",
   "claims": [
     {
       "id": "claim_c382361b954f4ca3b144f9b110a0bad1",
@@ -291,10 +291,56 @@
           "version": "repo-lines-v1:sha256:5a363f8faab825f06ba7231a705cb2e1717c10296168ccff094c32548e2a2465:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1YmM5NzQyY2Y1M2ExMTRhYmEzY2Q5MTFjZDBmMzQ0MDczNDJiZjc5NWMwY2VhZTE3OTNhNTZlZDc3M2FlZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMDg2NmUxYmNjNWFiNzZlM2VmNTkwMTJkMGFkMzlhNjg3YWJlMDAyM2I0MzhhY2IxMTMwYTE4ODI1ZTgxOTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlZDZjMTljNzhlNmYwYjY4YTkwM2JlNGFiM2IwZDFmYTBiODM4NTM0ODkwYzEwMmYyNjMwNDNlNDQ1NDc0M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3YmRjMjZiZDI3NGQxYzkzNjk0MWQxMWZiZWQ2OWE1ZjgxZjViYmNmNmUwZGI2ZjI5YzE2MzMxMjc1MDA4MGYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_effceff96cb24dd795f36b4c23e2a902",
+      "statement": "The ACP module entrypoint runs `_serve_test_agent`, whose factory uses an in-memory `MemorySaver`, a filesystem backend rooted at the session cwd, and ephemeral state routes.",
+      "evidence": [
+        {
+          "resource": "repo://libs/acp/deepagents_acp/__main__.py#L1-L14",
+          "version": "repo-lines-v1:sha256:5ff0aeb7dbe8c2941671b95d674dc8534be87df3f33ae66d8eeccd66c7c86ca0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMzY0MGM1ODMxNzFjNjgzNjYxNWExZjc5MjFlNDQzYzJhM2FlZmIzYjhmZWNjYWUxNmNlMTA5ZjY4YmE0MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZTk5MjMyY2QzYTMwOWY1MGNiZDZmNjYyMTI3ZWVhYWZjZTFmNzM2MjkyZGVmYjExM2Q5ODFhMjBjN2Q4NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://libs/acp/deepagents_acp/server.py#L1326-L1354",
+          "version": "repo-lines-v1:sha256:88027e78d6f3f3c7e06e3e56cdfbdba511ed845b6d315d61a24120e54972c9b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0ZTRiMzJiODJkNjUzMDJkMWQ3NjViOTE3MjUwZWExZDJkZGY1ZGMxNzE5ZjZlZDg2YTJlOTVmNWQ4ZmQ3ODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZDZlZDgxNmY5NTZlZmM5ZWQ5NjE3MGZkZDU3NzJiZTk2NTQ5MjMzYzIzYjk1ODc4ZjJkYzc5YTkyOTJjNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkZWMyZmU3NzVmM2UwNTdiYzFiYTVlMDkyZDMyOWFlMDFkMmU1MmFiYTU3MzkyYTM4YmQ5MjM5ZWE0M2RiZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_666f38b43ed94e358e617685fb148ac0",
+      "statement": "The adapter supports both wrapped and bare ACP session config options so it remains import-compatible across agent-client-protocol v0.8.x and v0.9.0-plus.",
+      "evidence": [
+        {
+          "resource": "repo://libs/acp/deepagents_acp/server.py#L282-L344",
+          "version": "repo-lines-v1:sha256:217715581754902608021538319ea2e05b0c6eff5b06e2ee222b091cdae7dca6:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNWM3YjgzOWNkN2FjZDAyMDkzMmFkMmQzNTFlMTQ4YjVhMjZhNWViNjIzY2JiNGE2OTZkZmJlNGUyOGMzZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZWY4YWI3NTE4Y2Y2N2ExYmY0NjVlMTFiZGE1MjgxODNmMWNjZWFhMTI3NjkyMzJlMTYwOGE0NGU2OTI4MzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkMjNlZjZmYzdjMzU0NmNlZjFmODhjNjEwZGNlNjJlOWI5ZWRhY2Q5OWUyMDFlNWZmZTk2ZGRjZDA2YjFhMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwNTkzYjI5MTU3MTM5Njg3NzUxNTczNThjMTA3NWE4NzkzOGExODY2MDc1YzE2OTdiNTlmNzUyODcxMjVmMDUifQ"
+        },
+        {
+          "resource": "repo://libs/acp/deepagents_acp/server.py#L84-L88",
+          "version": "repo-lines-v1:sha256:f12a767045f14697ad85aaf4af94a38e57111b388ef3d5bc7cb222c209a3dd12:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ0NDM2YzE5MDg5M2FiMjdlNmYxYTYxNTRmNjJlZjFkNDQyN2JlMmVkZDQwZGQxMzQyNDA3NmUxODRhNjZiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2IwMDBkY2JiYTJiZTAzMTQwNDRjMjNhM2VjNmU3Yjk0OWM2MmQ3NGU0NzBjZjM4OTdjYTFkYmNjZjdkMDY5YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTI3MjZhZTQ4NjRlYjJmMzhiYjc4NzhlZGY1N2ZmYzA3NDA4NTY4YjZjZGQ3YzFhNzNhOGJkYjEyNzM3MmI2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWViMDc2N2FiODlkMmFmN2IzNjNhNDkxZmE5YWQxM2I0NzVhMWFhOWJkNTZkYjllZWI1N2Y5MmU4NzQ1NTUwOCJ9"
+        },
+        {
+          "resource": "repo://libs/acp/tests/test_model_switching.py#L19-L31",
+          "version": "repo-lines-v1:sha256:8e6f6207e2159464a9ebef85273ce3627a41dd49c5630b5787dbd7751f1c93f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MjMwMDU1ZTc1MzRiMGMyNTIzODE1NmUzY2U0MzM1NjU3ZTllNDFlNDVjZTI5MDU2YzI4ZDJlNjNhOTQ3NDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0MTRmMWYyNjUyMGU2OGMyMzQyMjk1MzZlOTMwOGJlYWIwNWUzM2NkMzAzMjk2NDVlMjE2MzNhNWY5NDgyMWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhYzUxODg0MDgyOWY5MDgyOWQ2ZjVkOGJjN2I0YWE2ZDg3ZjVjYTJmYmU2NGJiZTkzMTJkZGM5MDVhOWIxOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhYTdiOWEwM2RjNTllODU1ZWQ1YTcyYzE2MTk2ZGUxMWQ5NDRjODc0ZTQxMmE5MTI2NzU3MjJkYmUxYWFjMDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_54f231a75e1f4dbfb0ddb5ec0b3fc81e",
+      "statement": "The ACP session-load tests restart the adapter against a shared `MemorySaver`, so they validate load and replay behavior without demonstrating checkpoint survival across a process restart.",
+      "evidence": [
+        {
+          "resource": "repo://libs/acp/README.md#L113-L125",
+          "version": "repo-lines-v1:sha256:816a1a4b2cbc4ae5dc5c5e2ae8441855b8553a2537871c13fa1e7295e1c8ea9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3Njc5ZjUyNWFiMTgwNDQ1NDI1MzgyZWFjNjFhMGU1MWZlYjFmMGM0MDliOGQ5YmQ1MjY2OTE5ZTY2OGI1Y2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExMzAwMjM5ZWMxNTEwODZhMDEzMjAzMDU3MDRhYTE1NGE2NmJhOGJmZDgwYjA4MGZlZjdmNWFlMGUwMjI0NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwNmUxZjEwZWU5YjE0YWQ3YWIxNTUzMDg2NmVlNDFlMDE2NWI1YTcyNDUyZTMyYjRkZTg2YjY5ZmRhMmNkOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmZGMwYmJlMmIxM2FhM2QzNmZhMjRhZjlmOWY5NmQ5YzI5ZmRlYjY1ZjcxZTZmZDY1MjU0NjBhYjcxODI1ZjMifQ"
+        },
+        {
+          "resource": "repo://libs/acp/tests/test_agent.py#L394-L425",
+          "version": "repo-lines-v1:sha256:e52f3fbc304533cf5f6c7dbb41fdc8e0c7736a70aa1486438b80023ce5510b6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMDYwOWVhOTFlMmI5MGUwMjJhNzQ2NzY1ZWMzOGY1NzkyZTg0Y2UyZmE2NjkwNDM1M2RhMTQ5NGRmZWFhNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyZjZmMzY2MjZjYjIyODZjOGQ0NzE2MjhjMzFhY2Y2YWVjMmJiMWZjMDY2ODE1ZWE3NmRhNDQzZDhhYTNhY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4NDc2M2M0NTg0ODcwNTM1YzEyODdiNjg5Y2FkZmE5NmVmZjdiYzU5YTg5OWM1MzViMzJjMzU5MDg1MjZiYjIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.4.2",
-    "at": "2026-09-08T08:05:55.853Z"
+    "at": "2026-09-14T08:06:17.208Z"
   }
 }

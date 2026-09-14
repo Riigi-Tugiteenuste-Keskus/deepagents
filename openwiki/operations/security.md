@@ -1,11 +1,20 @@
 ---
-type: security runbook
-title: Security Boundaries and Runbook
-description: Practical operating guidance for trust boundaries in the Deep Agents SDK, dcode, and Talon. Covers execution containment, project trust, loopback services, immutable workspace binding, approvals, MCP credentials and configuration, and Talon's explicit hardening limits.
-tags: [security, operations, trust-boundaries, permissions, sandbox, mcp, talon]
+type: security operations guide
+title: Security Boundaries and Operational Cautions
+description: Source-backed operating guidance for Deep Agents tool authority, dcode local services and MCP credentials, GitHub Action data handling, and Talon channel, configuration, and observability limits.
+tags: [security, operations, trust-boundaries, filesystem, mcp, github-actions, talon, observability]
+verified:
+  - by: openwiki/0.4.2
+    at: 2026-09-14T08:06:17.208Z
 sources:
+  - id: openwiki-source-f7f572080b2b693f31e0aca3
+    resource: repo://ACTION.md
+  - id: openwiki-source-96d0addee4aedab20d360121
+    resource: repo://action.yml
   - id: openwiki-source-074ce96a8baea27a6c43328b
     resource: repo://libs/code/deepagents_code/client/launch/server.py
+  - id: openwiki-source-a97cce048cd7efd394ae7dca
+    resource: repo://libs/code/deepagents_code/mcp_auth.py
   - id: openwiki-source-216ca680d81dc35eb4d3e76e
     resource: repo://libs/code/deepagents_code/mcp_config.py
   - id: openwiki-source-030d8bd153a9c3ea2a99cb7d
@@ -18,122 +27,100 @@ sources:
     resource: repo://libs/talon/deepagents_talon/mcp_auth.py
   - id: openwiki-source-111101dcd1462ff54277b1fc
     resource: repo://libs/talon/deepagents_talon/mcp_config.py
+  - id: openwiki-source-5c7840a55ecf6660d9f718f2
+    resource: repo://libs/talon/deepagents_talon/observability.py
+  - id: openwiki-source-665a21e2fbd09a89d3f13ac0
+    resource: repo://libs/talon/deepagents_talon/runtime.py
   - id: openwiki-source-fdd0c2c3830b8e9a88502a57
     resource: repo://libs/talon/README.md
-verified:
-  - by: openwiki/0.4.2
-    at: 2026-09-09T08:05:37.706Z
-generated: { by: "openwiki/0.4.2", at: "2026-09-09T08:05:37.706Z" }
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+generated: { by: "openwiki/0.4.2", at: "2026-09-14T08:06:17.208Z" }
 ---
 
-# Security Boundaries and Runbook
+# Security Boundaries and Operational Cautions
 
-## Start with the actual boundary
+## Start with the authority model
 
-The SDK and dcode use a **trust the LLM; enforce at tools and execution** posture. LLM behavior, jailbreak resistance, and model selection are outside their threat-model scope; tool results—including web content, MCP responses, and shell output—return to the model without prompt-injection scanning. Treat both model-directed arguments and returned content as untrusted. Put authority limits at approval, tool exposure, execution-backend, operating-system, and deployment boundaries—not in a prompt, a redacted view, or a warning.
+Deep Agents follows a **trust the LLM** model: an agent can do whatever its exposed tools allow. Enforce limits at the tool and execution-sandbox layer rather than expecting the model to self-police. This makes model input, tool arguments, and tool results—including content obtained from MCP servers or the web—operationally untrusted inputs.
 
-The SDK compiles a LangGraph `CompiledStateGraph`; it does not host a service. The deployer therefore owns network exposure, authentication, TLS, process identity, checkpoint/store protection, application tools, and backends. The repository threat models are generated, experimental material rather than authoritative security assessments; validate them for the deployed version.
-
-Related: [code agent architecture](../architecture/code-agent.md), [configuration layering](../concepts/config-layering.md), [permissions and HITL](../concepts/permissions-hitl.md), [state persistence](../concepts/state-persistence.md), [MCP](../integrations/mcp.md), [sandbox partners](../integrations/sandbox-partners.md), and [Talon](../integrations/talon.md).
+A tool policy is not automatically a host-security boundary. The deployment owner must decide which tools to expose, select an execution backend with the desired OS/container/VM isolation, and protect the credentials, state, and logs reachable by that process. See also [permissions and HITL](../concepts/permissions-hitl.md), [tools and filesystem](../concepts/tools-filesystem.md), [MCP](../integrations/mcp.md), [the GitHub Action](../integrations/github-action.md), and [Talon](../integrations/talon.md).
 
 ```mermaid
 flowchart TD
-    Input["User project channel or tool result"] --> Model["LLM decision"]
-    Model --> Gate{"Approval and policy"}
-    Gate -->|deny| Stop["No dispatched action"]
-    Gate -->|allow| Tool["Tool dispatch"]
-    Tool --> Backend["Selected execution backend"]
-    Backend --> State["LangGraph state"]
-    Backend --> Host["Local host"]
-    Backend --> External["External sandbox"]
-    Tool --> Context["Result in model context"]
+    Prompt["Untrusted prompt or tool result"] --> Model["Model chooses a tool call"]
+    Model --> Policy["Exposed tools and approval policy"]
+    Policy -->|"approved or not gated"| Dispatch["Tool dispatch"]
+    Policy -->|"denied"| Halt["No dispatched action"]
+    Dispatch --> Backend["Filesystem or execution backend"]
+    Backend --> Host["Host resources"]
+    Backend --> Sandbox["Selected sandbox resources"]
+    Dispatch --> Result["Tool result returns to model context"]
 ```
 
-This shows the authority path: approval can prevent dispatch, while the backend determines where an allowed action runs. No arrow implies that the model or result content is safe.
+This is the authority path, not a claim that prompts, approvals, or tool results are safe. The backend and operating environment determine the containment available after dispatch.
 
-## SDK: deployment and execution containment
+## Filesystem policy and execution
 
-The SDK supplies no OS-level process isolation. For untrusted workloads, implement `BaseSandbox` or use container/VM isolation; sandbox backends are the containment boundary. dcode treats its supported sandbox services as trusted third parties and requires explicit `--sandbox` opt-in, so assess each provider's tenant isolation, identity, network, retention, and incident controls separately.
+`FilesystemPermission` accepts ordered absolute-path rules for filesystem operations. A matching `allow`, `deny`, or `interrupt` rule respectively permits the call, returns a permission error, or pauses it for `HumanInTheLoopMiddleware`; patterns containing `..` or `~` are rejected. The first matching rule wins.
 
-`StateBackend` is the default and keeps files in ephemeral LangGraph state. It is not a host shell. In contrast, `LocalShellBackend` uses unrestricted `subprocess.run(shell=True)` and has host access regardless of `virtual_mode`. `FilesystemBackend(virtual_mode=True)` restricts filesystem-tool path resolution only; it does not isolate execution. Choose the backend before enabling tools, and test the exact route that provides `execute`.
+FilesystemPermission rules control filesystem-tool reads and writes but are not a shell or host confidentiality boundary; execute-tool permissions are not implemented for execution-capable backends. In particular, do not treat an allow/deny list as protection against a command that the selected backend is allowed to execute. Put secrets beyond the process's reach or use actual OS/sandbox isolation when confidentiality is required.
 
-LLM calls re-enter framework execution at the framework/agent-code boundary. `SubAgentMiddleware` and `AsyncSubAgentMiddleware` validate `subagent_type`, but task descriptions and other tool arguments remain model-generated. Provider API credentials are read from process environment and are not written to disk or logged by framework code; that is not containment, because `LocalShellBackend(inherit_env=True)` exposes environment variables to shell commands.
+## dcode: local process, workspace, and MCP material
 
-### Filesystem rules are tool policy, not host confidentiality
+### Local server and thread binding
 
-`FilesystemPermission` rules apply ordered `allow`, `deny`, or `interrupt` decisions to filesystem-tool reads and writes. Patterns must be absolute and may not contain `..` or `~`; `interrupt` delegates to `HumanInTheLoopMiddleware`. Recursive delete handling is conservative where a deny pattern might cover the target or a descendant.
+By default, dcode trusts the directory in which it is run and reads project artifacts before approval. Run untrusted repositories only with an appropriately isolated execution environment.
 
-Do not describe these rules as a universal filesystem or secret boundary. The middleware rejects unscoped permissions with execution-capable backends because execute-tool permissions are not implemented. A shell command can still read an accessible absolute path. Use a separate UID, an OS keyring inaccessible to the agent process, or a sandbox when confidentiality matters.
+The local dcode server uses an ephemeral loopback address and `LANGGRAPH_AUTH_TYPE=noop`. dcode's local server binds loopback with noop authentication, so loopback binding and host-process isolation—not server authentication—protect its HTTP interface. Treat other processes on a shared machine as relevant to that boundary.
 
-## dcode: trusted workspace and local server
+For a server-hosted thread, workspace binding is a consistency mechanism rather than a substitute for filesystem access control: dcode workspace binding canonicalizes an existing absolute directory and persists a thread's workspace and policy fingerprint transactionally; a conflicting workspace or policy is refused, and runtime context must match the stored binding. This prevents a client from silently repointing an already-bound thread, but it does not prevent a party that controls the host filesystem or binding database from changing those resources.
 
-By default, dcode trusts the directory in which it runs, and project artifacts are read before an approval prompt. Do not run it in an untrusted checkout without a sandbox backend. Treat project prompts, skills, `AGENTS.md`, `.env` files, MCP definitions, hooks, and extensions as inputs capable of shaping agent behavior.
+### MCP interpolation and OAuth token storage
 
-Both TUI and non-interactive runs start an ephemeral local `langgraph dev` subprocess over HTTP+SSE. It binds `127.0.0.1` and uses `LANGGRAPH_AUTH_TYPE=noop`. A local process that discovers the port can submit requests, read thread state, or inject messages. Loopback binding and host-process isolation—not server authentication—are the protection. Run dcode under a dedicated low-privilege account and do not treat a shared host as a trusted loopback environment.
+Use environment references rather than literal secret values in MCP configuration where possible. dcode resolves braced environment references in MCP command, URL, arguments, environment, and headers, rejecting malformed references and failing when a required environment value is unset. Expansion supplies values to the resulting MCP connection or command; it is not a secret-isolation control.
 
-The launcher copies the parent environment, strips selected cloud-auth and process-startup variables, and pins its own profile and carrier values. It removes `PYTHONPATH` from server interpreter startup but deliberately carries the launch value for later approval-gated agent execution. Provider credentials can therefore still reach the local server and child work. Keep secrets out of prompts, project files, and tool output, which may enter history or checkpoints.
+`FileTokenStorage` persists MCP OAuth data beneath the selected profile's `mcp-tokens` directory. Server names are constrained for safe filenames; writes serialize in-process mutations, create a `0600` temporary file, atomically replace the destination, and attempt owner-only directory and file modes. The stored JSON includes token data, so operator procedures should treat it as cleartext bearer/refresh credential material. Permission-hardening failures emit warnings; investigate and correct them rather than treating them as a reliable boundary.
 
-### Project execution trust and approvals
+The OAuth token model's default representation includes access and refresh tokens. Do not log the token object, interpolate it into errors, or pass an exception that wraps it to exception logging; the module warns that doing so can send tokens to stdout, log files, and error-reporting pipelines.
 
-HITL gates dcode side-effecting tools including `execute`, `write_file`, `edit_file`, `web_search`, `fetch_url`, `task`, and compaction/async-subagent work. Non-interactive mode uses a shell allow-list. `auto_approve` bypasses prompts, although Unicode and URL warnings still display. Warnings for bidi/invisible Unicode or suspicious URLs are review aids, not sanitization or prompt-injection defenses.
+## GitHub Action: workflow and output boundaries
 
-Project MCP servers and hooks require workspace trust or explicit opt-in before they may create subprocesses or network connections. Hook trust is keyed to a canonical project root. A session grant is bound to hook-file content and is re-evaluated after a working-directory change; headless policy ignores persisted trust and needs an explicit grant.
+The root composite action runs dcode non-interactively. It passes provider API-key inputs and `github_token` into the run environment; `github_token` defaults to `${{ github.token }}`. Grant the workflow only the repository permissions and token authority it needs, and pin `langchain-ai/deepagents` to a reviewed commit SHA rather than `main` for production workflows.
 
-Extensions require `DEEPAGENTS_CODE_EXPERIMENTAL=1`. A project extension is arbitrary Python and loads only after project trust or `--trust-project-extensions`; tools that replace built-ins are not automatically included in dcode's approval map. A sandboxed agent rejects direct `FilesystemBackend` and `LocalShellBackend` extension routes, including subclasses, but does not recursively inspect arbitrary composite/custom wrappers. Wrapper authors own that isolation contract.
+The `response` output is captured agent stdout and stderr. It is raw, unfiltered agent output, so do not blindly echo it to logs, job summaries, pull requests, shell commands, or downstream services. The action uses a random heredoc delimiter when writing `$GITHUB_OUTPUT`, specifically to keep output content from forging additional output entries; this protects that output-file framing, not the confidentiality or trustworthiness of the response.
 
-Managed `managed_config.toml` has highest precedence and fails closed for enforced settings. Its path, ownership, and permissions remain an administrator/OS concern. `DEEPAGENTS_HOME` is captured before dotenv loading and denied from dotenv layers so a project dotenv cannot relocate the trust root. Conversely, `class_path` imports a module before checking it is a `BaseChatModel`, so its top-level code executes; dotenv denylists for startup-hook keys such as `BASH_ENV` and `ENV` reduce known hazards but are not a complete containment mechanism.
+Persistent memory is enabled by default. The cache includes the per-agent home, session database files, and workspace `.deepagents/AGENTS.md`; its default `memory_scope` is `repo`. Select `pr` or `branch`, disable memory, or use separate `agent_name` values when the workflow's intended sharing boundary is narrower. Cache scope is an operational sharing choice, not a confidentiality guarantee.
 
-### Immutable thread workspace policy
+## Talon: channel authority and mediated MCP edits
 
-For server-hosted work, dcode validates and canonicalizes an existing absolute workspace directory, derives a workspace identity and policy fingerprint, then transactionally binds them to a thread. A later different workspace or conflicting policy is refused; the runtime context must agree with the durable binding. Older binding rows can migrate only after identity and applicable recorded policy checks. This prevents one thread from silently switching to another workspace or project-scoped execution policy; it is not access control against another process that can alter the database or host filesystem.
+Talon is an experimental alpha runtime that explicitly lacks production-grade complete HITL, channel administrator controls, sandbox execution isolation, and multi-tenant boundaries; channel access is operator-level authority. Its default backend is `LocalShellBackend` with `virtual_mode=False`. Talon constructs a child environment with a fixed safe `PATH`, excludes inherited environment by default, and filters known secret, tracing, and environment-hijack keys. This is an exposure-reduction mitigation, **not** execution isolation: the local shell still has the authority of its OS process.
 
-```mermaid
-sequenceDiagram
-    participant Client
-    participant Resolver as Workspace resolver
-    participant Store as SQLite binding store
-    Client->>Resolver: cwd and server resolved policy
-    Resolver->>Resolver: Canonicalize existing directory
-    Resolver->>Resolver: Fingerprint workspace and policy
-    Resolver->>Store: Begin immediate and insert or read binding
-    Store-->>Resolver: Existing or new binding
-    Resolver-->>Client: Binding or conflict refusal
-```
+### WhatsApp exposure
 
-This is the first-bind and re-use flow; the stored binding, rather than a later client claim, is authoritative for the thread.
+Talon's WhatsApp channel defaults to 'self' exposure for the paired account; 'allowlist' can restrict triggering chats or mentions, while 'open' permits arbitrary senders only after the explicit DEEPAGENTS_TALON_WHATSAPP_OPEN_ACK acknowledgement and gives them the operator's model, channel, MCP, and local-host authority. Prefer `self` or a deliberately small allowlist, and do not treat the loopback-only Python-to-Node bridge as a reason to expose the agent to untrusted senders.
 
-### MCP configuration and OAuth credentials
+### MCP secret placement and redaction limitations
 
-dcode resolves `${VAR}` and `${VAR:-default}` in MCP `command`, `url`, `args`, `env`, and `headers` from the active environment. It rejects malformed braced references and fails if a required variable is unset. This is configuration expansion, not secret mediation: resolved credentials may be passed to a command or remote server.
+`MCPConfigStore` offers the mediated `get_mcp_configuration` and `update_mcp_server` tools on POSIX. Reads return a redacted view while retaining exact `${ENV_VAR}` references; updates use a process-keyed HMAC revision, lock and atomically rewrite the selected regular non-symlink file, and schedule reload only after a successful write. A stale revision returns a conflict. The mediated update path normally requires approval, and an auto-approved edit that reuses `<redacted>` values may change only tool-filter fields rather than redirecting a retained secret.
 
-`FileTokenStorage` stores OAuth credentials under the profile's MCP-token directory. It restricts server-name path components, creates a `0600` temporary file, uses atomic replacement, serializes read-modify-write refreshes, and attempts `0700` directories and a `0600` final file. Failed permission hardening generates warnings. On a shared host, treat those warnings as secret-exposure events rather than evidence of a reliable boundary.
+Talon explicitly classifies MCP configuration redaction and placement warnings as non-confidentiality controls because its default local shell can access readable absolute paths outside the mediated configuration tools. Moving configuration outside the workspace only removes the relative-path route; it does **not** prevent a same-process shell from reading an accessible absolute path. This is why placement warnings are mitigations, not isolation guarantees. Keep literal credentials out of the configuration and place their values in a location that the agent process cannot read if secrecy is required; `${ENV_VAR}` references are intentionally not expanded by the configuration-view tool.
 
-## Talon: operator authority, not a production boundary
+Talon stores MCP OAuth credentials as cleartext tokens with owner-only file-system hardening and atomic writes, while warning that this hardening does not protect them from the default shell backend. Do not represent mode bits, redaction, approval, revision checks, or an MCP config path outside the workspace as a secrecy boundary against that shell.
 
-Talon is experimental alpha software and is not intended for production or enterprise use. It explicitly lacks production-grade complete HITL policy, channel administrator controls, sandbox-backed execution isolation, and multi-tenant boundaries. Channel access should be treated as direct access to the operator's agent, model credentials, MCP tools, and local host resources.
+## Observability and retained data
 
-Its default is a local `LocalShellBackend` with `virtual_mode=False`. Talon disables inherited environment and builds a filtered child environment with a fixed safe `PATH`, omitting secret-marked, tracing, and known environment-hijack keys. This reduces accidental environment exposure; it does not isolate execution. Talon creates namespaced assistant homes/state directories at `0700`, default files at `0600`, and rejects state paths resolving outside the assistant home. Those are file-hygiene protections, not a multi-user security model.
+Talon can enable LangSmith tracing only when both `LANGSMITH_TRACING` is truthy and `LANGSMITH_API_KEY` is present. For each enabled agent run it supplies assistant ID, conversation ID, and request metadata to the tracing context. Enabling this is an external-data-disclosure decision: review the metadata and the external service's handling before use.
 
-The WhatsApp bridge is loopback-only. Inbound exposure defaults to `self`; use `allowlist` with chat or mention controls for narrower delegation. `open` permits arbitrary senders only with both `DEEPAGENTS_TALON_WHATSAPP_EXPOSURE=open` and `DEEPAGENTS_TALON_WHATSAPP_OPEN_ACK=allow-arbitrary-senders`, and grants those senders the operator's effective authority. Do not expose an operator workstation through `open`.
+`DEEPAGENTS_TALON_AGENT_ACTIVITY_LOGGING=true` enables local INFO activity events. Tool input and output previews are bounded to 1,000 characters and redact values under recognized secret-like keys and selected string patterns. This is a log-exposure mitigation, **not** a guarantee that sensitive application data is absent; restrict local log access accordingly.
 
-### Talon MCP configuration is mediated change, not secrecy
+Talon conversation archives retain text, tool-call arguments, and message revisions without automatic expiry. Resetting a chat does not remove cron jobs, memory files, downloaded media, traces, or backups. Define retention, access, backup, and deletion procedures before using Talon with sensitive data.
 
-On POSIX, `MCPConfigStore` provides `get_mcp_configuration` and `update_mcp_server` for a selected regular non-symlink file. It returns a redacted view, preserves stored values only when the caller supplies `<redacted>` placeholders, uses a process-keyed HMAC revision to reject stale updates, validates supported settings, atomically writes, and schedules reload only after a successful update. Successful edits become active after reload; running tasks retain old capabilities.
+## Operator checklist
 
-This redaction is **not** a confidentiality boundary. The store itself warns—not rejects—when configuration or credential paths lie inside the agent workspace, and Talon's local shell can bypass redaction, revision checks, and approval by reading/writing an accessible absolute path. Use `${ENV_VAR}` references for credentials and put their values somewhere the agent process cannot read; setting `DEEPAGENTS_TALON_MCP_CONFIG` outside the workspace only removes a relative path, not absolute shell access.
-
-MCP configuration writes require approval by default. `DEEPAGENTS_TALON_MCP_CONFIG_AUTO_APPROVE=true` disables that interrupt, but auto-approved edits that reuse `<redacted>` values cannot change redirecting settings other than tool filters. Missing/rejected channel approval and cron-triggered calls skip the write. This limits the mediated tool path, not direct shell access.
-
-Talon OAuth tokens are cleartext bearer/refresh credentials in `~/.deepagents/mcp-tokens`. Storage uses owner-only directory/file modes, locking, and atomic replacement, while warning if storage is within the agent workspace. The source explicitly classifies this as hardening rather than a boundary against Talon's default local shell.
-
-## Operator checklist and incident response
-
-1. Select a sandbox/container/VM or dedicated low-privilege OS identity before opening untrusted projects or channels. Verify no unintended `execute` route is available.
-2. Keep dcode's loopback server on an account without hostile local peers. Protect its profile, database, checkpoints, config, and token directories with OS controls.
-3. Keep `auto_approve` off. In CI/headless operation, make shell allow-lists minimal and grant project MCP, hooks, and extensions explicitly per project.
-4. Test policy failures: attempt a workspace switch on an existing thread; change a trusted hook file; exercise denied filesystem-tool paths; and verify sandbox wrapper behavior independently.
-5. Use environment references for MCP credentials. Never put literal secrets in prompts, repo files, history, MCP configuration, or tool output. Check logs and modes after OAuth login.
-6. For Talon, test every configured channel as a non-operator; prefer `self` or an allowlist. Treat all channel participants as holders of operator-level authority unless deployment isolation proves otherwise.
-7. On suspected server, token, MCP, extension, or channel compromise: stop the runtime; revoke/rotate provider, MCP, and channel credentials; remove and review trust grants; inspect state, profiles, logs, checkpoints, and sandbox artifacts; then redeploy with containment and approvals retested.
-
-Focused checks include `libs/code/tests/unit_tests/test_workspace.py`, `libs/code/tests/unit_tests/test_repository_bounds.py`, and `libs/talon/tests/unit_tests/test_mcp_config.py`.
+1. Begin with the execution boundary: minimize exposed tools and use an OS identity or sandbox suited to the repository and channel trust level.
+2. On dcode, do not run untrusted projects on a host where loopback peers or the local profile and token files are outside the intended trust boundary.
+3. Put MCP secrets in protected credential storage or an environment source unavailable to the agent process; inspect and remediate token-permission warnings.
+4. In GitHub Actions, use least-privilege workflow permissions, a reviewed action SHA, narrow memory scope, and treat agent output as untrusted data.
+5. For Talon, prefer `self` or a small allowlist. Treat every permitted channel participant as able to invoke operator-level capability unless independent deployment isolation proves otherwise.
+6. Enable tracing and activity logs only after reviewing what they send or retain. Test rotation, revocation, cache cleanup, and deletion procedures as part of incident response.

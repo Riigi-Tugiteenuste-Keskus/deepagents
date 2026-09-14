@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cb754809de4d8754458e8ad64112e9b08cf869ab00f4fdfc255f612403cd14b0",
+  "pageVersion": "sha256:f4807bd65dcbcbc9cce049aa07df1854015a5b5dbfbda16f0c4992e97c02a8aa",
   "claims": [
     {
       "id": "claim_b860017fa5f346a49d6b77c4a8615a9c",
@@ -19,16 +19,6 @@
         {
           "resource": "repo://libs/evals/CONTRIBUTING.md#L32-L49",
           "version": "repo-lines-v1:sha256:7dd54cc5fa97eb403cd44ef55f827bd7eed17f035b28745f4b469f3c5a4f36ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2Y2YzMzYzNjM5MTViMmNhZjBkYzNkZDk3MDJlZTRhMmFjMjc3N2QyOGM5OTRmMzNlNDRmNGZkZmRhNDVlZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3YTc1Nzk5NzNmYjA2ZGRhM2Y3MGMyMjM4YzQyMWExZTAwZGYxNjIxMGRlMzI2N2RiYWE4MmQ0YWU2ZjYyZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0NTlhMjdjYTE5ZDAzMWQwY2U4NWEyNTExNTliODdhMTI5NjE3YmQ3MjI2MzcwMzJiZTdmYTg0YTY5MzJiZjQifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_3759478f493f4482b4f77e52e7ea8edc",
-      "statement": "Each eval is a @pytest.mark.langsmith test function that accepts a model fixture, builds the agent with create_deep_agent(...), and drives it via run_agent(...) passing a TrajectoryScorer.",
-      "evidence": [
-        {
-          "resource": "repo://libs/evals/CONTRIBUTING.md#L86-L108",
-          "version": "repo-lines-v1:sha256:c034fcee5c5fb30bbddd1d4071696fa12fd24fcb9b0f231bdd00921e41546ab7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMWYwZjU1OTY5YjVmZDQ5Yjc0ODBiOTI5N2NiOGQ3ZmI0YzFhMGMzY2RhZDIxNWFiMzRiZGU3OTI1OWVjYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlYjhhZWQ5ZWY5ZGJhZTY0MjAyY2EwNDEwNDlkMzUzYTYwNWE2Yjg4NzIwNmJmZjQ4MjNkNmNiZmM4NmM2MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0ZmNkYzA0MDA0ZmZlNTU2OGE4ZTM2ZjhkYjcyYWFmNzYwZGI3ODcyYjg3ZTY1ZThiNzM4NWZkNzA1MGRlYmMifQ"
         }
       ]
     },
@@ -187,20 +177,6 @@
         {
           "resource": "repo://libs/evals/deepagents_evals/cli.py#L547-L564",
           "version": "repo-lines-v1:sha256:1ac1333ef5bab904e77fd94afa503df2ee2f4a31648a1619b2fb67c7837519e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkOWY3MmQ2MDM1ZTk4MDkwMzk0N2Y2MWU2ODYzZWI3ZTU5ZWI2NDU2YWQzMjZmZmJlMDU1NjdiNWMwOWQyYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzZDVkZjk4ZjJlZDYyMGI1NzA3NTlhNThjZDY0ZGYzZTQ4YzhkOTRiZTgwYmU1YTk3MjExZmVjNTc0MjYyM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2ZGY1ODM5MDE4NmI1ODA4NGQ0MzdlMmIxNjNmMGRjODk4YWE0ZmYyZjU0ZWUyYTk2MDJjZThhZTkxYTkxNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiZmU5YjQ0MDkxZDAxYzc3ZGU5M2ZjMjE5OTJhZjFjMDViNGFlNmRjZWYzY2YwYjUzMzdlYjFiMGQ5YjBkY2YifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_4acbdc47ca3c423193a3ef7c0297954c",
-      "statement": "The eval suite refuses to start unless LANGSMITH_TRACING=true and LANGSMITH_API_KEY are set, because conftest.py aborts the run when they are missing and every eval logs inputs, outputs, and feedback via langsmith.testing.",
-      "evidence": [
-        {
-          "resource": "repo://libs/evals/AGENTS.md#L95-L104",
-          "version": "repo-lines-v1:sha256:43015bbb925a8dea2bbfdf6ad17c02d0bb7c4d91384d5c1141165c7ac01fafab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxYjcyZTI3Yjc2MDhhMjhiNTA5MDQyMGMwMWIzMzg5ZDM3Y2MzNzU0ZDNkNGVmY2EzZGE0ZDVjYzQ0MmZjN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzNjM3NDRmMzU1Mjk5NWEzMjVmMDcyYjEzZTM3YTUyMGVhN2U2NDc2OTY2ZTU1YTZkODJiZTQwYmM2ODUwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4NWQxNTRjYzk3MDVjMzYwMjk1ZmM3YWU3MTc2MGJjMmRlZGYxYWY2MmNmZDIxODI5MTliM2VhZjMyMzNlN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMzY5ZWM3MzJiNWJhNTVlMzk5YTcwZDU0YTUyOTFmNDcyNWYwMzhhY2JmNzI3M2M3ZDY5NjJhMzNlYjBiMzYifQ"
-        },
-        {
-          "resource": "repo://libs/evals/CONTRIBUTING.md#L88-L88",
-          "version": "repo-lines-v1:sha256:5350546ef24f00f312b13da6e11b3b57b078b1c4d58a0db30f03d43e42eae147:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTM1MDU0NmVmMjRmMDBmMzEyYjEzZGE2ZTExYjNiNTdiMDc4YjFjNGQ1OGEwZGIzMGYwM2Q0M2U0MmVhZTE0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTM1MDU0NmVmMjRmMDBmMzEyYjEzZGE2ZTExYjNiNTdiMDc4YjFjNGQ1OGEwZGIzMGYwM2Q0M2U0MmVhZTE0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODZmNGY1ZjQyN2IxNThlN2E0MzgwNTQ1NmRjZWFhN2U0M2Y4ZGY0OTNhYTgyMmJmYzI4YzM0NjU4ZDc4ZGU1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzZmZTZiMDYxZGYxMDc3YTU1MzllOGFkZDk1NDBhZWU5YWRhZWEzODRlOGQwNjE1ZDIyYWFjYTg2YmM2Y2ExZSJ9"
         }
       ]
     },
@@ -387,10 +363,20 @@
           "version": "repo-lines-v1:sha256:4780bc44c667683f4a179fe16bf86f46897af46021d5d69e5bfb9a98dda4f074:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3M2QxZjMyMjZjY2VmMDVjNWM4Mjg4ZmJkZmFmM2ZkOTdkODA4ZGMzODQ5ZTM2Zjc0NmMxYmNiOWFiMDQ5ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_fb4976abf9b7430599567be69aa875e9",
+      "statement": "The real-model pytest suite aborts when no recognized LangSmith tracing environment variable is true or when --model is absent; it accepts LANGSMITH_TRACING, LANGSMITH_TRACING_V2, LANGCHAIN_TRACING_V2, or LANGCHAIN_TRACING as tracing flags.",
+      "evidence": [
+        {
+          "resource": "repo://libs/evals/tests/evals/conftest.py#L30-L74",
+          "version": "repo-lines-v1:sha256:d8a2b1841b5f7f2752f9c3e7d896709f09b8e6a682745533590919e7a37ccd0b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxYTgwODc2MmE0YjAyOWQxNGQ5ZjFhOTFmZmVkZTdhYWE1OWM1NzEyYzJmNjNlMGEyZDE5ZWY3NzU1MmZjYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3NDBlZmI0OGU0Nzg2YTkyZjVkM2U0ZmI2NjYzYzk5NmY3NDk3YmVmOTEzNDBmZDQ5OWVhMTE4YmEyYTE1ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzZjUyMTNiYWM0NDkxODk2ZmJhZmQ0OTI4ZjM5MWZlMWViMWRiOGNlMWU1NjU4NDdhZDNkOTc1NmQ1ODY5ZGIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.4.2",
-    "at": "2026-09-08T08:05:55.853Z"
+    "at": "2026-09-14T08:06:17.208Z"
   }
 }

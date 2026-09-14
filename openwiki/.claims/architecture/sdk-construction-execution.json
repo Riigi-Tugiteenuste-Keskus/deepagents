@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:35f502611310db4144b45573df631abdadd85bbd2f7d883002195ca4bfe62183",
+  "pageVersion": "sha256:7592778e301379f3e0311f3047ba9f3e6a55a249715efb77adf658d1353f9b97",
   "claims": [
     {
       "id": "claim_c399b6f76b1b4806b54942f95ea0f31f",
@@ -347,10 +347,20 @@
           "version": "repo-lines-v1:sha256:4bc09ef1f0037ca25c55e72d9e707662954f281a68f323c2582355b1739804c1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MDI4YzkxYzk1ZjkyYTNjYjczOWQ4ODIwYzY2YzAwNWQ3OTk2ZGNiMDYzZDI0YzllOTM4NjQ0MDhkNGM0N2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMzA2ZmNmYWNlZDFiNTkzYjA5MDRkODU2MTZlZDdmOGE3ZDI2NTNhMWYwNWFhZThiOTQ2YTA1ZTE3YmQ0MzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3OWQyMGYxZGExNzNjZWExYWM5NTIxYmVhYTRhMGU5MjQwMjI0YzRjZDhmODc4Y2RkMWE4NmM0MzgzNmNlNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_7d715759cf18496eb10d22a6fefbb020",
+      "statement": "The built-in filesystem middleware exposes file-operation tools and execute; execute runs shell commands only for a backend implementing SandboxBackendProtocol and otherwise returns an error message.",
+      "evidence": [
+        {
+          "resource": "repo://libs/deepagents/deepagents/graph.py#L294-L302",
+          "version": "repo-lines-v1:sha256:c74f2605d5d4e0706e62ff2cf460046bccab3dc874c4c319e1fd87c796e5dbf5:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmVkOGE5ZjVlMDRiNzYyYjExZDEwNjEzYTE0ODlmMjc0YTExYzZkNDc1YzI5NTI0OWE1M2UyMmI3NTM4MWY1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzY3NjUyNGYwYWU1ZDRlZjUzODg2MGE4NzM2MGY1MTFhZDFiM2E4NGYwYzYyMWZlOWNkMjYwMjQ1MTdlYmEzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI3OTQwODcwNDIwMTg5MDI2ODFhNzhkMzMyYjlkODVlMjEwOTJmOWJiMjkwNGMzNDg5ZTMyYzJhZjlmNzFhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzNkZmQ4MmI5MWQ5MTUwMzg3NDVlNWY0ODcyZmNjMDc2MjhhOGNlMmQwYTBlNWZkN2U4YzUxMzhhMjJhOTFhZCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.4.2",
-    "at": "2026-09-08T08:05:55.853Z"
+    "at": "2026-09-14T08:06:17.208Z"
   }
 }

@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # Files
 
-- [Repository Quickstart](quickstart.md) - Route Deep Agents maintainer work to the SDK, dcode product, ACP bridge, Talon host, evaluation suite, partner integrations, and their focused architecture, workflow, operations, and test guides.
+- [Repository Quickstart](quickstart.md) - Route Deep Agents maintainer work to the independently released package that owns it, then to the focused architecture, workflow, operations, integration, and test guides. Start package-local development to avoid mixing environments or changing the wrong release boundary.
 
 # Directories
 

@@ -1,11 +1,11 @@
 ---
 type: architecture
 title: SDK Construction and Execution
-description: Trace how create_deep_agent resolves its dependencies and policies into a LangChain-compiled LangGraph agent, then how state, streaming, tool calls, checkpoints, and interrupts behave at runtime.
+description: Trace how create_deep_agent resolves configuration into a LangChain-compiled LangGraph agent, and how middleware, state, delegation, and streaming shape execution.
 tags: [deepagents, create_deep_agent, langchain, langgraph, middleware, subagents, streaming, state]
 verified:
   - by: openwiki/0.4.2
-    at: 2026-09-08T08:05:55.853Z
+    at: 2026-09-14T08:06:17.208Z
 sources:
   - id: openwiki-source-68ae2141dbec1e0915410ac3
     resource: repo://libs/ARCHITECTURE.md
@@ -31,7 +31,7 @@ sources:
     resource: repo://libs/deepagents/tests/unit_tests/test_graph.py
   - id: openwiki-source-dc64f28a66d10932b86fcd61
     resource: repo://libs/deepagents/tests/unit_tests/test_messages_reducer.py
-generated: { by: "openwiki/0.4.2", at: "2026-09-08T08:05:55.853Z" }
+generated: { by: "openwiki/0.4.2", at: "2026-09-14T08:06:17.208Z" }
 ---
 
 # SDK Construction and Execution
@@ -60,7 +60,7 @@ sequenceDiagram
     LC-->>Graph: compiled agent
     Builder-->>App: graph with config
     App->>Graph: invoke or stream_events
-    loop Until model has no tool calls
+    loop Until no tool calls
         Graph->>Model: messages prompt and current tools
         Model-->>Graph: response or tool calls
         Graph->>Tools: execute selected calls
@@ -85,6 +85,8 @@ Profile tool-description overrides copy and rewrite dictionary tools and `BaseTo
 
 When no backend is supplied, construction creates one `StateBackend()` and shares that object with the filesystem, skills, memory, and summarization middleware constructed for the main agent and its subagents. The backend supplies storage and execution behavior; filesystem authorization is enforced by `FilesystemMiddleware`, not by direct backend access.
 
+The built-in filesystem middleware provides the file-operation tools and `execute`. `execute` can run shell commands only when the chosen backend implements `SandboxBackendProtocol`; on a non-sandbox backend it returns an error message. Caller `tools=` are additive to this built-in suite rather than a way to remove it.
+
 The main authored prompt starts with the harness contribution computed from an empty base. `None` produces that profile text alone. A string caller prompt is followed by a blank line and profile text. For a `SystemMessage`, existing content blocks remain intact and profile text is appended as a text block, preserving fields such as existing `cache_control` markers. Middleware may add runtime prompt material later, notably skills and memory.
 
 ## Subagents and middleware assembly
@@ -95,7 +97,7 @@ The constructor partitions supplied subagents by shape:
 
 - A spec containing `graph_id` is an `AsyncSubAgent`, handled by `AsyncSubAgentMiddleware` as a non-blocking remote/background task.
 - A spec with `runnable` is a `CompiledSubAgent`, retained as its caller-compiled runnable for the synchronous `task` path.
-- Other specifications are declarative `SubAgent`s. They receive a resolved model, profile, prompt, middleware, permissions, interrupt policy, and tools. Absent tools, permissions, and `interrupt_on` inherit the parent values; supplied permissions replace the parent list.
+- Other specifications are declarative `SubAgent`s. They receive a resolved model, profile, prompt, middleware, permissions, and tools. Absent tools, permissions, and `interrupt_on` inherit the parent values; supplied permissions replace the parent list.
 
 Unless the active harness profile disables it or an inline subagent is already named `general-purpose`, a default synchronous general-purpose subagent is inserted first. Inline subagents install `SubAgentMiddleware` and expose `task`; async subagents are independent. The default subagent can have profile-specific description and prompt overrides.
 
@@ -107,7 +109,7 @@ The main core stack is ordered as optional `SkillsMiddleware`, `FilesystemMiddle
 
 `FilesystemMiddleware` and `SubAgentMiddleware` are protected scaffolding: a harness profile cannot exclude either. Exclusion validation is deliberately construction-time: unmatched exclusions and an ambiguous string name raise `ValueError`, instead of silently compiling a degraded agent.
 
-Filesystem permission rules are evaluated by the filesystem middleware. Permission-derived interrupt configuration merges with `interrupt_on`, with a caller entry winning for a duplicate tool name. A nonempty result installs `HumanInTheLoopMiddleware`; at runtime its approval request becomes a graph interruption. A checkpointer is needed when approval must survive/resume across execution.
+Filesystem permission rules are evaluated by the filesystem middleware. Permission-derived interrupt configuration merges with `interrupt_on`, with a caller entry winning for a duplicate tool name. A nonempty result installs `HumanInTheLoopMiddleware`; at runtime its approval request becomes a graph interruption. Approval configurations require a checkpointer.
 
 ## Compilation, state, checkpoints, and interrupts
 
@@ -125,12 +127,11 @@ The compiled graph exposes upstream streaming. Tests use `stream_events(..., ver
 
 ## Focused verification
 
-`test_graph.py` covers assembly: profiles, prompt ordering, immutable tool rewrites, middleware ordering/exclusion, default and custom subagents, permission interrupt wiring, custom state propagation, and metadata. `test_messages_reducer.py` checks message IDs and replay behavior with an `InMemorySaver`. `test_deep_agent_streaming.py` runs scripted parent, regular subagent, fork, and failing-subagent cases through synchronous and asynchronous v3 stream projections. The integration suite additionally verifies normal delegation and structured output through a constructed graph.
+`test_graph.py` covers assembly: profiles, prompt ordering, immutable tool rewrites, middleware ordering/exclusion, default and custom subagents, permission interrupt wiring, custom state propagation, and metadata. `test_messages_reducer.py` checks message IDs and replay behavior with an `InMemorySaver`. `test_deep_agent_streaming.py` runs scripted parent, regular subagent, fork, and failing-subagent cases through synchronous and asynchronous v3 stream projections.
 
 ## Related pages
 
 - [Middleware stack](middleware-stack.md) — hook responsibilities and ordering.
 - [Backends](../concepts/backends.md) — storage and execution implementations.
 - [State persistence](../concepts/state-persistence.md) — checkpointer and resume concepts.
-- [Filesystem tools](../concepts/tools-filesystem.md) — filesystem capabilities and policy.
 - [Build a Deep Agent](../workflows/build-a-deep-agent.md) — application-level construction workflow.

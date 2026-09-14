@@ -1,11 +1,11 @@
 ---
 type: architecture-overview
 title: Monorepo Architecture Overview
-description: System-level map of the independently versioned Deep Agents packages, their public entry points, dependency directions, and the boundaries between the SDK, dcode, ACP, Talon, evals, and partner integrations.
+description: System-level map of the independently versioned Deep Agents packages, their public entry points, dependency directions, and boundaries between the SDK, dcode, ACP, Talon, evals, and partner integrations.
 tags: [architecture, deep-agents, langchain, langgraph, monorepo, dcode]
 verified:
   - by: openwiki/0.4.2
-    at: 2026-09-09T08:05:37.706Z
+    at: 2026-09-14T08:06:17.208Z
 sources:
   - id: openwiki-source-5e59f90a38f5bdf9ed76984b
     resource: repo://.release-please-manifest.json
@@ -43,7 +43,7 @@ sources:
     resource: repo://libs/talon/README.md
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.4.2", at: "2026-09-09T08:05:37.706Z" }
+generated: { by: "openwiki/0.4.2", at: "2026-09-14T08:06:17.208Z" }
 ---
 
 # Monorepo Architecture Overview
@@ -55,7 +55,7 @@ Deep Agents is an opinionated agent harness, not a replacement runtime. Start a 
 - **Responsibility-by-file index:** [source-map.md](./source-map.md)
 - **Coding product details:** [code-agent.md](./code-agent.md)
 - **Protocol and host integrations:** [ACP](../integrations/acp.md) and [Talon](../integrations/talon.md)
-- **Local setup and commands:** [development](../operations/development.md)
+- **Getting started:** [quickstart](../quickstart.md)
 
 ## Runtime layers and ownership
 
@@ -67,7 +67,7 @@ flowchart TD
   SDK --> Harness["Middleware, backends, profiles, and subagents"]
   Harness --> LC
 ```
-The diagram shows the runtime dependency direction and the SDK's harness extension boundary.
+The diagram shows the runtime dependency direction and the SDK harness extension boundary.
 
 The stack has three distinct owners:
 
@@ -81,7 +81,7 @@ The dependency direction is **Deep Agents → LangChain `create_agent()` → Lan
 
 The reusable `deepagents` package publicly exports `create_deep_agent`, `DeepAgentState`, common filesystem, memory, rubric, and subagent middleware types, plus harness and provider profile registration APIs. `create_deep_agent()` in `libs/deepagents/deepagents/graph.py` is the principal assembly point.
 
-At construction, it resolves the model and applicable harness profile, rewrites applicable tool descriptions, chooses `StateBackend()` when no backend is supplied, builds the default general-purpose subagent when appropriate, and composes caller and profile prompt text. It then delegates the model, tools, assembled middleware, schemas, checkpointer, store, debug, name, and cache to LangChain `create_agent(...)`. The returned runnable is configured with Deep Agents metadata and a recursion limit of 9,999.
+At construction, it resolves the model and applicable harness profile, chooses `StateBackend()` when no backend is supplied, builds the default general-purpose subagent when appropriate, and composes caller and profile prompt text. It then delegates the model, tools, assembled middleware, schemas, checkpointer, store, debug, name, and cache to LangChain `create_agent(...)`. The returned runnable is configured with Deep Agents metadata and a recursion limit of 9,999.
 
 ```mermaid
 sequenceDiagram
@@ -101,15 +101,27 @@ The sequence separates SDK assembly from LangGraph-driven execution after invoca
 
 ### Middleware, state, and failure boundaries
 
-The main-agent stack is assembled in `graph.py`: filesystem and subagent support, summarization, patch-tool-calls, optional asynchronous subagents, profile middleware, prompt caching, optional memory, tool exclusion, and human-in-the-loop support. Skills are included when configured. Declarative subagents get separately built middleware stacks; compiled and remote subagents retain independently configured behavior.
+The main-agent stack is assembled in `graph.py`: optional skills, filesystem and subagent support, summarization, patch-tool-calls, optional asynchronous subagents, profile middleware, prompt caching, optional memory, tool exclusion, and human-in-the-loop support. Declarative subagents get separately built middleware stacks; compiled and remote subagents retain independently configured behavior.
 
 Tool visibility is not authorization. A missing tool normally indicates middleware assembly or a profile tool exclusion. A visible tool that fails normally points to backend capability or filesystem permission enforcement. Profile exclusion validation fails closed: protected middleware, private names, ambiguous class matches, and exclusions that match no assembled middleware are rejected rather than silently producing a partial harness.
 
 `DeepAgentState` extends LangChain `AgentState` with a `DeltaChannel` reducer for `messages`, keeping checkpoint growth linear rather than quadratic on long threads. A custom state schema is expected to subclass it. The schema is merged with middleware state and forwarded to declarative subagents, whereas already compiled and remote subagents keep their own schemas. LangGraph owns graph-state checkpoints; the selected Deep Agents backend separately decides where files, memory, and shell execution live.
 
-## Package map and dependency direction
+## Package map and declared dependencies
 
-`libs/` is a monorepo of independently versioned packages. The release manifest tracks released package versions separately, including the SDK, ACP, Code, Talon, and each sandbox/provider partner. Package manifests make the dependency direction explicit: product, evaluation, and host packages consume the SDK rather than the SDK depending on them.
+`libs/` is a monorepo of independently versioned packages. The release manifest currently records separate versions for `deepagents`, ACP, Code, Talon, and the Daytona, Modal, Runloop, Vercel, and QuickJS partner packages. These **declared package dependencies** describe install-time reuse; they are not a request call path. In particular, evals depends on Code and the SDK to exercise them, but does not sit between an application and the SDK during an agent invocation.
+
+```mermaid
+flowchart TD
+  Code["deepagents-code"] --> SDK["deepagents"]
+  ACP["deepagents-acp"] --> SDK
+  Evals["deepagents-evals"] --> SDK
+  Evals --> Code
+  Talon["deepagents-talon"] --> SDK
+  Talon --> Code
+  Partners["partner packages"]
+```
+The diagram shows declared first-party package relationships, not the runtime execution flow above.
 
 | Package | Public entry point and ownership boundary |
 | --- | --- |
@@ -130,7 +142,9 @@ Tool visibility is not authorization. A missing tool normally indicates middlewa
 
 ### Talon lifecycle and security boundary
 
-Talon owns the process lifecycle around an SDK graph, not a different agent runtime. `DeepAgentRuntime.start()` resolves subagents and constructs its SDK graph. Each `invoke()` requires that graph to be started, refreshes runtime tools, establishes request-scoped authorization, history, cron, graph, and background-result context, then resets those contexts in a `finally` block. `stop()` cancels background work before releasing the graph and closing a closeable checkpointer.
+Talon owns the process lifecycle around an SDK graph, not a different agent runtime. `DeepAgentRuntime.start()` resolves subagents, loads the tool-approval snapshot, and constructs its SDK graph. Each `invoke()` requires a started graph, refreshes runtime tools, rebuilds the graph if its approval snapshot changed, and establishes request-scoped graph, approval, authorization, history, cron, message-handler, and background-result context. It resets those contexts in a `finally` block, records a non-cancellation failure for pending background delivery, and returns the text plus pending background result identifiers on success.
+
+`stop()` first waits for background work to cancel. If cancellation does not complete, it raises and intentionally leaves the graph and checkpointer open rather than closing resources under a worker that may still write; otherwise it releases the graph and closes a closeable checkpointer. This lifecycle rule is important for hosts that retry or report a failed shutdown.
 
 Talon is alpha software and does not provide production-grade human approval policy, channel administrator controls, sandbox execution isolation, or multi-tenant boundaries. Treat a channel user as having direct access to the operator's agent, credentials, MCP tools, and local-host resources. This is a deployment constraint, not an SDK permission guarantee.
 

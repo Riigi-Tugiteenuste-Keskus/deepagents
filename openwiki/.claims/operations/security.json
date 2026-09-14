@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d59dcf2396ed21434ae3cd3d667d9bce443c007d0605adaefd9fbcb2e33f8330",
+  "pageVersion": "sha256:c38ed872bf2ec97e4640f82a9e737abd3088a9c9829d482c23e1130c2a765509",
   "claims": [
     {
       "id": "claim_842d191498324c558672b6f9d9aa40a4",
@@ -82,7 +82,7 @@
       "evidence": [
         {
           "resource": "repo://libs/talon/deepagents_talon/mcp_config.py#L80-L143",
-          "version": "repo-lines-v1:sha256:c8768ee074b9428cc9b986539bc804ea68b4b1b840311055eb9c6455786e846f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZWRjZjJlYWM2YjdjYTYwNTNlOWM1YzFhYjUxZDQ0ZmU3M2E1MDBlMTNlYmY2ODE5NDY3MGEwZDI5OGFiMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyNDViN2FmMWZlYTM0MTFhODg5ZTM1ZTg0MWVmZjgxNDVkYzcwZWVkOGYxYjNhMWJkODI1MzI2YTRlNDM3NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMzEwOTVkNWZkOTQ5N2Y0M2RkNjkwMWE5M2Y3NDNiYjY1NTUwNmEwNTBlMTVjMjgxNWJmMWM5ZDRmMTMyOTgifQ"
+          "version": "repo-lines-v1:sha256:d8c325adf99292d761e3d6f6c8368b6ca53561e52c0a2c404d6cafd25e5ceda4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZWRjZjJlYWM2YjdjYTYwNTNlOWM1YzFhYjUxZDQ0ZmU3M2E1MDBlMTNlYmY2ODE5NDY3MGEwZDI5OGFiMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyNDViN2FmMWZlYTM0MTFhODg5ZTM1ZTg0MWVmZjgxNDVkYzcwZWVkOGYxYjNhMWJkODI1MzI2YTRlNDM3NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzMzEwOTVkNWZkOTQ5N2Y0M2RkNjkwMWE5M2Y3NDNiYjY1NTUwNmEwNTBlMTVjMjgxNWJmMWM5ZDRmMTMyOTgifQ"
         }
       ]
     },
@@ -119,10 +119,170 @@
           "version": "repo-lines-v1:sha256:90100de62114e9f466b350de332123a0a7079d08399034c47f78f4db8a094369:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGU4MTAyYTZkOWIyZWNjYjFkZDMyY2U4NWUzZDg0ODYyNjVmNTUxODg2MjIwMDRlODBkZDQyZjhhMjYxZmRkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQyYTAxYWYzNDNiNjllNGY4NWRhMWNmYzFmZmIyOTQwODJhYmI2YjAzMTdiMzI5M2M0Zjk5YTI1MDIyMTg1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJmY2M1NzY4YjllN2M5NWZhYTEzZjU1MWU1ZjZhN2FmZTAzYzFkYTNjYjMwYmRmNWIwZGQ0NGRiMmVlNDJkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjYwMDQzNGYxYzVjY2Q1YmY1OGRhMDZjYWQxOWYyOTM1YjU4MGI3OTI1MWE0ZDc3ZjE5OWMzNzhiNDRjOGY3NiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_0cd0572f78434fc9a6a38c357a11d80c",
+      "statement": "Deep Agents follows a trust-the-LLM model in which the agent can do whatever its exposed tools allow, and directs operators to enforce boundaries at the tool or sandbox layer rather than relying on model self-policing.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L110-L112",
+          "version": "repo-lines-v1:sha256:b4f2e1e9d64a8ffa2dbf6be9ba7b336497497e2690924df304f69f103bc69d3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzgzNDA0ZmQ4NmMzZDVjNDU5OTk5YWFjZWMwNDc4NzZkMDM2Y2U3MWNhM2IzZTQ4ODhmZjg0ODA5ZjlmOWY2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I4MGM5ZTE2NzMxNDQzMzk5MmQ5Mzk2NjAxYjhkNTYxN2RkY2RjYzdhMjg1YTVhODEwMDc3NWNiMDI0MjM5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAyMTA2MGNhMzFmOTc4ZmQ2MDYzMThhY2VmMmI1YmRiMDcyMjFkZmFjMjg5M2E1ZTlkNmJiYTYzNTUwMDM3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bcedab5c721748ea8e762ff9c39194e8",
+      "statement": "dcode FileTokenStorage persists MCP OAuth token data under the selected profile's mcp-tokens directory, constrains server-name filenames, serializes mutations, uses atomic replacement, and attempts 0700 directory and 0600 file permissions with warnings on hardening failures.",
+      "evidence": [
+        {
+          "resource": "repo://libs/code/deepagents_code/mcp_auth.py#L252-L344",
+          "version": "repo-lines-v1:sha256:bf364810dad8eda14fa8d1fe39e914318f96d20e95033c35beaa10bb8b579fb4:eyJzZWxlY3RlZExpbmVDb3VudCI6OTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5Mzc0ZTRlNjBhM2VjZmVmY2Y4YzM1OTIzM2Y3ZDc2MGU4NDgyZTEzYzliYjNjYmNlNmRlZGMzYWMyNTU3MTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5OGJlZDU4MjVhMzg4YzhiOWYxZTI1MTBlMjhhMzM3NGZlZWZiMTE1YTMyMTkzMzlkNGY0ZTM5MzUxNGQ0ZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiYmRmNTFiMDVmZmU5ZDNmN2JiNTBlOWNlNmMzMjU1MGI3YWQyNWNmZTA3ODY4MTA3YmExNzM5YTE2NDJkYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4OWNlYmYzZjAxMGI0YjAyZWFlZjA5NjdiNjM4Y2I4YTkyZmI4YjBlNmE5NjM2M2YwNTI5MjFmOGJjMDg2ZTMifQ"
+        },
+        {
+          "resource": "repo://libs/code/deepagents_code/mcp_auth.py#L739-L789",
+          "version": "repo-lines-v1:sha256:a600f3bc3175d942d7710dfd46199dd6e701a35380ef7d0afcfc1de8c52aa543:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNDM0NGViNjRjZGNkOGJjNWVmNDQxMzUwODQ4NzI2YTRkOGM5ZTgxNDYzY2M0ZmZkMTI1YzQ4YTEwMjU4ZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhYzZiODU0MDY3YzU1ZGYzOTBjNmZkN2E5MmE1N2NhZGY5MjczZWU2ODkzYmEzMWZiZGY0MGI4NjIxZTg3NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0NTYwZmYxNWQ2MGQwNWFiMDMzZTAyODk3MmRjOTZhNGU0N2FlMmMxOTY1NjIwNmU5MDhiOGI0NjNmOGUyYmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_19dcdba5a18548f2ad0168e162f5b691",
+      "statement": "dcode warns that OAuthToken's default representation includes access and refresh tokens, so logging or interpolating the token or an exception that wraps it can expose credentials to stdout, logs, and error-reporting pipelines.",
+      "evidence": [
+        {
+          "resource": "repo://libs/code/deepagents_code/mcp_auth.py#L1-L10",
+          "version": "repo-lines-v1:sha256:1d78b811382ea9f123a5e097de4369fd3d1feefa3e4453e5d92b001fba013a14:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmOTM1MmNmZWMwYTZiNjgzZmZhYmQwMTcxZjc0ZmJlMWQ2YTNmZDdmMmE0YmVlZjRiZDEwYmRkYWU4NWQzMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb7b0056343e439c8854520099b170e0",
+      "statement": "The composite GitHub Action supplies provider API keys and github_token to dcode's run environment, with github_token defaulting to github.token; its documentation recommends pinning the action to a reviewed commit SHA rather than main for production workflows.",
+      "evidence": [
+        {
+          "resource": "repo://ACTION.md#L30-L30",
+          "version": "repo-lines-v1:sha256:edc3221454424aef85913a2a1adcd6b4e51fee7769a5b43ab538397c244b6c1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMzIyMTQ1NDQyNGFlZjg1OTEzYTJhMWFkY2Q2YjRlNTFmZWU3NzY5YTViNDNhYjUzODM5N2MyNDRiNmMxZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRjMzIyMTQ1NDQyNGFlZjg1OTEzYTJhMWFkY2Q2YjRlNTFmZWU3NzY5YTViNDNhYjUzODM5N2MyNDRiNmMxZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTYxZGMxOWNjZmNlMGMwM2YyNTNmZWRkYWYxYjdhNmRhMDAzZTkzZGQ1OWUxY2I3Nzk5OWJhMGNiYjc3NjRjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDRmOWM3OWVmODI2MmU4ZmRlZDg5YjkwMWFhMzZiZGI4Y2Y2MjZhNGEyMzcyZDg2M2RjZDU1ZGM0OWM0MWMxNSJ9"
+        },
+        {
+          "resource": "repo://action.yml#L27-L39",
+          "version": "repo-lines-v1:sha256:db8c92adf5419702221bd019f011c7a7f92857cee09473547550178ff106c894:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4MGU4MDA2ZjRjM2IzOWJlYzdkYTM3OGIyNWM5ZWJlZjE5ZDU0YTFmYjU2OTYxZTI0NmQzNjg1NWZkYTMyZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYjNhYzljNTJiZjNkNTQwZGRhM2JiMjE0Mzc0ZTU3YjhjZWUzYzZhYWViMzgyYTEyMmEwNzE5ZjhlNDdjMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmOTM3Y2M2OGE1MjBiMmUzZDZlYTQxOWVhMTkwZjE2Yzg0NWYwYjc4M2EzMzE1YjVjYjgzZDg4MWIwOGJiZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2NTI1OWJkYTdjYzg2OTE2NTZjZTczOTFlYTlhYzc2ODU5ZjE1MmYyYzllZjQ2NmZjMzAxOWE4NWZiY2Y5NDUifQ"
+        },
+        {
+          "resource": "repo://action.yml#L302-L340",
+          "version": "repo-lines-v1:sha256:d27ffdef6cdc309d0958160fb777fdfd9295e890fb19915b808c7eaa492c13ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MTMyNDk0NDg3MmNiNTU0ZTM5MjVkOTFmZmUzYjc5MDRlYjM4ZjZiNzIyZmZlOTYyZmY2ZmU5NDYyZGE3ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MzM3NzJmMjU3NjZhYzBkOWY0NzRkMjVlYTAwZGNiYjk5N2Y4NTNkNmRjZDU1Y2U0YmM0ZDVkMTdmNjY2ZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZjM0ZTg2ODk2ZjA2MmNhYTY2MmNlNjAwNWY2NGRlMmJiYWRhZWJiODlhMTZiZDFmZWEwMWQ3ODI5ZmJkZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyOGRmMTQ4NWQ2ODk3NjI3ZGQ0NTY0NDkyNzk4Y2NmZmQ0YTkyZWJjNjI0MjI4MmMyOWZlNGJiZDdjYzYwN2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dad6ddf3160d4746a98dcfa6c2330244",
+      "statement": "The GitHub Action captures combined dcode stdout and stderr as its response output and writes it through a random heredoc delimiter to prevent agent output from forging additional GITHUB_OUTPUT entries; the response remains raw, unfiltered agent output.",
+      "evidence": [
+        {
+          "resource": "repo://ACTION.md#L47-L50",
+          "version": "repo-lines-v1:sha256:8f877242a66a116e7f3729577d35184eb91da69f319ffd0220544e1fe5bae6a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY1NTcxMzRlYTY3ZjRjN2NlMjhlN2Y5ZjQzNDJkNzhlMTBkOGEzMDRhZmEzOTg5N2RhN2YzYWVlN2U0YWNkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODA5MmU4YzJhYzEyZWQ1OGRkMzgyNGIwZTE0MDYwOGUyOWIwYTc3MzAwYTA2YjAxZjQ1MmNiYTRjODIzOTNlOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmViOTBlZGJiYzlhZDI2YTI3NzY3ZDc2YTQxYmJkZTI2Njk3NDBjMTIwNzJjNzNlMjY5NDhmYjAxYTM2MjQ5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzJkYWQ2ZDdlNWU1M2UyMjIyZGRiZGUzM2E3NThkODUzYTkxOTRmM2IzNTUwMjM3M2VmN2Q3NGVkZmM4NzZlMyJ9"
+        },
+        {
+          "resource": "repo://action.yml#L472-L527",
+          "version": "repo-lines-v1:sha256:667ff9d5537b29b65652894dbc732e72cad9e965c800d4f406bb5697dbec9114:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZTdkNjExMjNjN2EyZmI1MDVjYTRmNDU3NjVlY2Q3ZmM1YjgyYzAzMjA3OWZlMjI4YWY1N2IwZjRmMWMzOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZTc4MzZjYWZiYjA2NzZmYjYzNWQxNzk4YTdiNTg0MzJjMzFlZDNhNzI2MjQ2MWE0NjJiOTU2NjU4MjFmNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZjM0ZTg2ODk2ZjA2MmNhYTY2MmNlNjAwNWY2NGRlMmJiYWRhZWJiODlhMTZiZDFmZWEwMWQ3ODI5ZmJkZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzYjAwMWJmNWU1ZDI1NWRhYjAwODgxNWJjNTU0MTY0MjFlZGU2ZDY1NDY5MDUxZGM3YmEwMWFiZDcwOWU2N2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb19212931b3446b9c650894c0f83509",
+      "statement": "GitHub Action memory is enabled by default, defaults to repo scope, and caches the agent home, session database files, and workspace AGENTS.md; pr and branch scopes provide narrower cache-key sharing choices.",
+      "evidence": [
+        {
+          "resource": "repo://action.yml#L172-L225",
+          "version": "repo-lines-v1:sha256:5a48abc1503e73281a251e8d69dd122a0d2fe1a7f93daa42e08b4317dbdecd0e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMTBlN2QyNDQwYzRkNGI4NzQ2ZWI2ZTc3NGM0NjJkNWI2NTIyMjYwMDk2NzA2Njc5ZWU0NzY2MmRlZDE2MWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YWUxMTA4OTYwNjZlOGUwMzUxOGJjMzFkOWE1YWNhYThlNzUyMDEwZGNlMzJlMjIzMThjMzM4ZGE0YTFhZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5NTdlY2IzZTY3NDI1YTEwMmRhZTk5YTk0ZjU4YjE3Y2VkY2NjZGQ3ZTRiNzI5ZjgyOGNlMWYxMDczOWM0YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4MTk5NTE1N2EwMDdiNjU1YjZjN2MyZjZmMjEzNDE5Y2UwNTI5Y2U0NjYwODQ1NzkyN2EyZmRmMzI0MzE4OTMifQ"
+        },
+        {
+          "resource": "repo://action.yml#L52-L63",
+          "version": "repo-lines-v1:sha256:4f26b9c3b2d6f94fc0001a183336ddc67131739e4bb8790be7c723fa0a5617ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4NDQ2ODRkN2E0NDQ1MWU2ZDM5YzA0ZGUzYzE4ZTA2ODEwM2M1MmQwYTU4YWUxYjNkZWM2MDJiMWNiNTM5YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjOGM3ZWMxZTY1YWI5ZDUxNzE5MGVmNmRlMDM0MTcxNDhkMzM2MzcwNGE2NWMyMTMyMTRkMTUxOTI3Zjk5YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkYTM4NjQxMTczNTRmZjM5NTI2NGZhYzQzZGMyOTNjMTc3ZDk3NzUwYzM2NzA1M2E3NGQ4NzAzNGRjNzIyMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4YTM2ZTk3Zjg1YjE4ZjBhZTFlNjJlNjJjMmU2OTRjN2E5ZDE1ZmZlMzY4NmYxMDZkNmZmZWIyZGY1Njg2NjUifQ"
+        },
+        {
+          "resource": "repo://action.yml#L529-L539",
+          "version": "repo-lines-v1:sha256:1d81cf08453bb095fb06557490365f2a0efafcb380541a00b61748969017e2ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmMjU0M2I2MjZmOTJkNjI5ZjAxNmIxMDZhMzk3ZDVlYzAyOTE3MWUzNzQwOGM3NjA3MTVmODI5YmQ3YWFiZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NTgyZWM0NmJiYTU5ZjgwZmE5MmE2MDg5OGU5YjEyYzY5MTk2NDI0NDE0NTUyNGMwZjZlYzU4N2FhNmJmY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5Y2YzZWVjYjFjMjhlMThhOTQ4NWZlNGNiNWZjZTg2NWUzZDhlN2QzZjIyMjZiYTJmNDI1ZTk3ZTYzMzExYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c84e1b0a630e4a349f1aacc09e56e848",
+      "statement": "Talon's default backend is a non-virtual LocalShellBackend that does not inherit the environment and instead uses a filtered child environment with a fixed safe PATH; it removes known secret, tracing, and startup-hijack keys from that child environment.",
+      "evidence": [
+        {
+          "resource": "repo://libs/talon/deepagents_talon/runtime.py#L1068-L1098",
+          "version": "repo-lines-v1:sha256:58122c864d9a387d46e13a98400a3d1028ecd7d93fd2dfcb46fb66d87ddd44d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwMzdiZDI4ODBmZTgyMTYxOTczZjY4ZTAwMDQ1MmFjMmMwYTljZGM4YWE4M2U5NWI1MGUyYTQzOWRmYWQzNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4OTFjYjVjMTcxNWY1NWY5OTliODdmZTI1M2Q4ODA1NDAxZjQ3YzQ0NjM0ZTZiYmJhMzMwY2MwMzg1N2U5MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwMGJkN2U2MmQ4NjBkMDNjNTczMjFkY2Q4ZGNiODMxNTE1ZmQ1M2Y2ZDk0NTg4YjkyYWI4MTQ3OTMwNTQ0MmIifQ"
+        },
+        {
+          "resource": "repo://libs/talon/deepagents_talon/runtime.py#L93-L148",
+          "version": "repo-lines-v1:sha256:9cedaf46215a662a1ec18af0088de3e2e0d24eaee91849544882148e5001c1a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOWQ2ZmJiMWMxZTNkNDc1Y2U5MjMzZTBmZDAxNjRlOTg5MGQ0MjZmY2E4ZTk4ZGQyZDg4MGMxMTRhZDIyNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzNzhjM2NiODkyMGRmZmE2MDRjNGVkZTk0MjZlMWQxYWUyZDBhY2I0OTBkYWU5YmE3OTQ1NzE0MmNhNzBmZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlN2IyNjcxMWRjMmRkZDM2YWVkZDg1ZGJkYzUzZGRhOWVkY2I0YjA1MmMzYjA1OWQyM2JmODk0MDUxOWExMjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc2c5330a4ba4633aa730f0b512b219f",
+      "statement": "Talon MCP configuration tools expose a redacted view and use a process-keyed HMAC revision, a POSIX lock, and atomic rewrite for updates; stale revisions return a conflict and a successful update schedules reload.",
+      "evidence": [
+        {
+          "resource": "repo://libs/talon/deepagents_talon/mcp_config.py#L156-L247",
+          "version": "repo-lines-v1:sha256:0ceb768a4fbcd0789a930349bedd2b5b078c81d2443ca2ccb53daa48ba8e7529:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMjhlMzA5NzZiMTVkYjFjMTNhZTI3YTQyNWJhZWZiNDU5OTA0OGExYWNlZjdkMTEyNGI0OGJiOGJlOTE5ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxNzE0NWNjYjI5NGI2M2E2MWUzMjRkYTIzNzYwMTE5ZDBiOWI2ZjcxYzM4MGQ3YjYwZDYwNWIxZWJmYjgwYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhZGZmMGU0YmY1YmM4YTVmMjY1YWY3ZGI1YTIwZjk5ZjQ4OWExZTQwOGE1MTk1OWM3MDU4YTc3ZTIzZjk2MDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0OTAwMTc2YjgxNTg2MzM3NDIzMjY4MTk0Y2QzYjA1MzlhY2FhNGQzNzZhMTZlOGEwYjBhZWYyZDA5NjAyNDQifQ"
+        },
+        {
+          "resource": "repo://libs/talon/deepagents_talon/mcp_config.py#L266-L309",
+          "version": "repo-lines-v1:sha256:00e558c1b8bbafd9578347709e60fa02aff21ffbf862a738b41ddca34c76621f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MWYzM2MxMzI1NjlhNzQ5NDZiMmZjZjU0NmNhM2M0NDI1ZGEwY2E1Y2Y2YjY4NmMyNjA5MGZhYTlkMTEyYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmYTQwYjM3ZDkyOTM1OTMwY2M1N2UzMDI5NDgzMWY3NzMyZWI2ZDFjZDY5ZGMzYjQ4ZGZhYjU5ZGY3NWU4ZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwZTk3ZDIyYmNmNzM3NzEyZGRiZTYwM2Q4ZGYxZTJmYzk3NzA2ODkzZmYzOWU1ODczNTdkNGQ4YjBkY2VjOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViMzg4MjczNTA1OTNiOTBkMDkyMTJkZTk3YzU4ZmE3ODdiOTJmNTE1OGEzNDgwMzRhNDljYjdmODFkYWQ0MzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_be14c2be87504586b9342e0dc395b9a0",
+      "statement": "When Talon MCP updates are auto-approved and reuse redacted values, changes to managed settings other than allowedTools and disabledTools are rejected to avoid redirecting a retained secret without review.",
+      "evidence": [
+        {
+          "resource": "repo://libs/talon/deepagents_talon/mcp_config.py#L326-L375",
+          "version": "repo-lines-v1:sha256:dfc9ce83b33d5ede2e855e613914accd03066d0f0f0424835457fbd7c6cfce6a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0NTAwY2IzNGRmZDgyNGRkOTJiNzg5YTExOWNlNjVhNzhiYTE2MTZhZTVkODA5NzJmY2NlNTljZjEzZTY2OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1YjcyODNhMDdlYzcwMTk4NDg0YTkxNDIwNmY1M2FhN2Q5ZjhkZmNlODE2YjkzZTFkYWFhNGY2Y2EwMDI1ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkNGRkOTM3MjRjODBlNmQ1OWM4YzY1MTE0ODNmNzU3M2FmMWJlNTY3NmQwYWJmY2QxNGU1OWM0NGIzM2MxZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b0e46dfe5f64bdeb1481a2c614b4180",
+      "statement": "Talon enables LangSmith tracing only when LANGSMITH_TRACING is truthy and LANGSMITH_API_KEY is present, then attaches assistant ID, conversation ID, and request metadata to the trace context.",
+      "evidence": [
+        {
+          "resource": "repo://libs/talon/deepagents_talon/observability.py#L345-L403",
+          "version": "repo-lines-v1:sha256:3f7dd8061f20bb80a30f721ada5a2c65172818300ceb37a9727e3569b075bf0a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MDllMWQ4NDFiYmY4OGZiN2I4YmZiMTNhMzNlYTRkNjgwNGNhMTQ2YTU1OWNhZDQ4YmE3OWZjYTFkOTI1MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNDQ2MGRiOTA0NDY3Y2U1NWRhMDZlYTU3YTY4YjFhN2QzMDllNzMwMzBiMDE5MGVhZDQ3NTcwZjk3NmYxNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2NWM5MWQxMGY1NDlmNWEwYzI1YWQwOTc3ODhlZmI1MWRjOTJhNjBhZjMzNDY3YmQ3NDY3OGY1ZjNhMWE4OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxNDdjNjg3Yzg4MjRlYjhiZTEzMTkyMTliMDUwM2JmNDI3NTgwMjVkZTU1ZDg4YjkzMTU4OGQ2MjM5ZDU2ODMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_45b4cba04852412b844a444930dc5e83",
+      "statement": "Talon's optional local activity logging produces bounded tool input and output previews that redact recognized secret-like keys, but its documentation cautions that sensitive application data may still remain and local log access must be restricted.",
+      "evidence": [
+        {
+          "resource": "repo://libs/talon/README.md#L195-L197",
+          "version": "repo-lines-v1:sha256:e35b0fc4eb07b81b3a030cae7a14a5171af300cd93f1704e10a771d82c8ef03a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg2NmVmNzZhY2JlYTgwMWRmMTMwZGI2YjFkZTQ5NWIzYjI0OTNhMGYxYzVhOWZlOGRkZGFiYmFlMWUyOGIyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQxMjgzYTg2ZThkZDkzYzJkNzFkNTVlZWFmYzg1MDM1OTM1ZWM4NGNkNWMyZmVhZDE3YmU4MDM4YzY5NzA1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTBjMjBlM2Y2MzFjNzRlNWJmZmRjMmMzNTNkNGY5NjExNGQ0MDBiNTI4N2MxM2QwZDEzMzY3MDg3ZjllZTc1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2RjODVlMmM4YmYzMWRkY2Q0MWVlMWVlMTJjZmQyNzRjM2JhMDE5YTI1MThlMTc3NjE2OWFhYTVkOTk5NzZhOCJ9"
+        },
+        {
+          "resource": "repo://libs/talon/deepagents_talon/observability.py#L149-L180",
+          "version": "repo-lines-v1:sha256:c0c423814f21ff001bc24f9fe75dcfb17a15b6d29676a3a09e11f85dc3b5b036:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmY2QyZWJlMjFiY2Q5ZGQ1NTQyZTg5ZGM1ODA1MTRhNmNmODAzYmEzZGUzZmJiMzhiNDFiOTA5NWU2N2IzNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxNjZiYzg0YjczN2YwNWE5NTRiZDE3MDc1NGY4YzhhZmExNjk0MjFiODczN2E4MmMwODEwZWEyZWNhZWEyMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlZDBhMmQ2YmYwZTA3N2VlZmIxZTNhOWUxZmZhNGQwMThlMTA3ODA1OTY2ZGY0M2U2YTY4YjU0MWNmZTU2MmIifQ"
+        },
+        {
+          "resource": "repo://libs/talon/deepagents_talon/observability.py#L255-L333",
+          "version": "repo-lines-v1:sha256:8008da113a4d44da20941ddba703a2dbab7d6f6ee9b3eb633f65f57d4867c40b:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0N2ZkMGNjNmI2MDJmODcyODQ1YzA1YzZhODI4YTgxYzVkMDkxYmQ1YjI5YzZmMDY0OGMzMjYxOTJhMWE1OWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NGJiMjU4NjFjYjM0OWI2MzhkN2QwNTEyYjljMzYzOWFmODczYzRjNjVjZmQyNjhmODdlZmU5YWVjMTYzYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlMDhjOWRhNGJkMmZjNDRjZDQ2MzkyY2QwOTgwZGU0NjdmMTA5NjE0NmI4YmFhYWZmYzQyMTkzZGZkZjhiM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkYjExMzQwYTA0MGIzYzExYWI5NDA3OWEzZjU5NzhiMTQ3NWIxNjY0OTk2ZmUyMjllZDVlNDRlZDUyNGJkMzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c8b6f454842433fa47865803cb18bfd",
+      "statement": "Talon conversation archives retain text, tool-call arguments, and message revisions without automatic expiry; resetting a chat does not remove cron jobs, memory files, downloaded media, traces, or backups.",
+      "evidence": [
+        {
+          "resource": "repo://libs/talon/README.md#L32-L47",
+          "version": "repo-lines-v1:sha256:efc25648a7abe886926c223d5c0ec69c9c1e94dc6d65b2f06c161149edc79cfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NmFmNzU3Y2IxODJhODFhYWYyYTk4ODQ4MzdjY2FiYWM1ZTE1NjhiNjRmNmUwN2ZjMTZjOWJhZTkxYjJlM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhZTE5MzBhNzhhZWRlZTI5NDg3NGNiYTkyMzc3NDBjYTNiMGZjZjE5YjgyY2M1MmM3Y2YyMDhkNDhmMmI0MzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyMWYxMGJjMGQ0ZmY2Yjg1YWY5YmI0MTU1ZTc1YWY0MjU2ODJhNDE4ZDRmODE0YjQxMTA5MzY3ZDQ1ZTE2NjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxOTRkNjIwZGRiOTdmNmY3NGVmMzYwMzdlZGQzYjllZWRiMGVkMDgzMTc0NTcyM2I5Njc4ZTlhZWViN2QwOWQifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.4.2",
-    "at": "2026-09-09T08:05:37.706Z"
+    "at": "2026-09-14T08:06:17.208Z"
   }
 }

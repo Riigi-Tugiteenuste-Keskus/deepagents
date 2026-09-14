@@ -1,11 +1,11 @@
 ---
 type: architecture concept
-title: Backends and Storage Routing
-description: Backends determine where agent files live, how long they persist, and whether shell execution is available. This page describes the shared contract, concrete storage choices, and CompositeBackend path routing.
+title: Backends and Execution Surfaces
+description: Backends route agent file operations to state, persistent stores, disk, remote Hub repositories, or sandboxes. This page explains persistence, shell capability, artifact placement, composite routing, and the distinct tool and permission layers.
 tags: [backends, storage, filesystem, state, persistence, sandbox, routing]
 verified:
   - by: openwiki/0.4.2
-    at: 2026-09-08T08:05:55.853Z
+    at: 2026-09-14T08:06:17.208Z
 sources:
   - id: openwiki-source-a1549ea98d425efea270be93
     resource: repo://libs/deepagents/deepagents/backends/composite.py
@@ -25,14 +25,14 @@ sources:
     resource: repo://libs/deepagents/deepagents/backends/state.py
   - id: openwiki-source-21e2b0401425a427d8cea9c1
     resource: repo://libs/deepagents/deepagents/backends/store.py
+  - id: openwiki-source-0fc0e47059e4d07e23e50be2
+    resource: repo://libs/deepagents/deepagents/graph.py
   - id: openwiki-source-fed4b84a38685f37e58018c5
     resource: repo://libs/deepagents/deepagents/middleware/filesystem.py
-  - id: openwiki-source-ab8bfe29057131f7fc94fb78
-    resource: repo://libs/deepagents/tests/unit_tests/backends/test_composite_backend.py
-generated: { by: "openwiki/0.4.2", at: "2026-09-08T08:05:55.853Z" }
+generated: { by: "openwiki/0.4.2", at: "2026-09-14T08:06:17.208Z" }
 ---
 
-# Backends and Storage Routing
+# Backends and Execution Surfaces
 
 A **backend** is the implementation boundary behind agent file operations: it determines where files are stored, their persistence scope, and whether a shell is available. It is not itself a model-visible tool or a permission policy. [Filesystem middleware](/openwiki/concepts/tools-filesystem.md) exposes and dispatches model-visible file tools (`ls`, `read_file`, `write_file`, `edit_file`, `delete`, `glob`, and `grep`) to a backend; it exposes `execute` only when the selected backend supports execution. Tool allowlists and [permissions/HITL](/openwiki/concepts/permissions-hitl.md) are separate controls.
 
@@ -144,6 +144,12 @@ Although a composite advertises delete support, a particular route may not imple
 ## Middleware, tools, and permissions are separate layers
 
 `FilesystemMiddleware` resolves `self.backend` to a local `resolved_backend` before a tool dispatch. It accepts initialized backend objects, not callable factories (removed in deepagents 0.7), selects the state schema when a state backend is present, and supports a tool allowlist. Listing `execute` or `delete` in that allowlist does not manufacture missing backend capability.
+
+### Artifact placement and context eviction
+
+Backend routing also determines where middleware can retain oversized content. Unless the configured backend is a `CompositeBackend`, `FilesystemMiddleware` uses `/` as its artifact root; a composite can set `artifacts_root`, causing large tool-result eviction to write beneath `<artifacts_root>/large_tool_results`. Eviction is configured independently of a backend's normal durability: when enabled and a tool message exceeds the token threshold, the middleware writes its extracted text to the resolved backend and replaces model-visible text with a preview and file reference. Non-text blocks remain in the replacement message. Consequently, choose an artifact root that is writable and has the persistence scope appropriate for recoverable tool output.
+
+Execution-capable `BaseSandbox` implementations may additionally opt into capture-at-source offload. In that mode, large combined command output stays at a sandbox capture path and only a head/tail preview returns, preserving the exit code; otherwise middleware uses ordinary inline execution and its generic eviction path. This is output and context management, not authorization.
 
 For a composite with `LocalShellBackend` as its default, a routed `FilesystemBackend` can be described to the model as a virtual-prefix-to-host-path mapping. A store route or a local filesystem route paired with a remote sandbox default has no shell-visible host mapping and must be accessed through file tools.
 

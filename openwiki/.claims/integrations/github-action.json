@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1368b1a7cdce0622350ef575dd2a5bb6f44925f40f631665ef67e13854307ac2",
+  "pageVersion": "sha256:9f6ccab5dc045873e5cacadd997a480c0b8b17fb6607130a5e080ff023dfb630",
   "claims": [
     {
       "id": "claim_66c8cdf2e322499f9163f44abcb9af36",
@@ -133,10 +133,24 @@
           "version": "repo-lines-v1:sha256:4f05b909c56eb1c684ba70e4660417a9c62c983f7b8d420be73578d5150efb87:eyJzZWxlY3RlZExpbmVDb3VudCI6MTkxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhZjM0NTgzYTU5ODc2N2JmNTZhZWZlYjY1ZTIwMzNhMTY1MWNjNGM4ZDdlNmYwYWYzZTVjZmQzMjkzZjkzM2IzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjYjk3OTk3ZmM2NDQwNWMyMDExOWI2MWYwMTNjZmE3NTE4YzUzNDY5ZjU4ZDI3ZjY1YTMwYTQ4NDZkMjgyZDZjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0N2RjZmUwZGIwMzUxN2VlZjFkOGU1M2NiZGIwYTIxMGU2OWRjMjYwZDVlMDI3ZWYxNmFlNjBlNGMyNGZjYTM2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
+    },
+    {
+      "id": "claim_04694e55ee554de792ce3bcb35158a5a",
+      "statement": "In dcode's standard headless policy, non-shell tool actions are approved automatically; when a restrictive shell allow list is configured, shell commands remain individually validated against that list.",
+      "evidence": [
+        {
+          "resource": "repo://libs/code/deepagents_code/client/non_interactive.py#L1693-L1767",
+          "version": "repo-lines-v1:sha256:5e60376edd57a6fa3be67379cf784b898d4d2d3480bafb847992ccf36ccbf43f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4Y2FmYzhkMDNjZTFkMjI1OTI4NDRkODAzY2FmZWMzZTdjMGRiY2EzMzkyNGE3Nzc2YTQxMDg2MGY2YzI4OWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMzhkNGU0ZTVlMWVkMTM3OWJkZTVjY2E0ODExNjFiNDgzZWM0OTE0YWE2MTM5NmM3MzU5MmFlZGU5NmNiMmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiYzhmM2RjNmZjOTk4MDg3MjdjZTdlMWUzNmExOTBmNzU3NTYyN2ZlNTZjMDc5NGY4MmY4ZDEzZDEzMGZiNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwYmI1ZjBiY2I1YTA3NDNmNDY1Y2EzMzQxZTMwYWIxNTZjYjE4YmNkNzdkZjE1MzZmOTJlZDUwYjY0MGJmYjMifQ"
+        },
+        {
+          "resource": "repo://libs/code/deepagents_code/client/non_interactive.py#L2855-L2922",
+          "version": "repo-lines-v1:sha256:95a4b214cd0c15c80aa265148dd519956303648de153de31943240ce610586d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmYTdjMWJmOWFjNzg0MDQ5MTE3Y2Q5YjE4NWUzOGIxYTdhM2U0MWVmZjhkMWZmZjI5MzY1N2Q1YTBiMGM2NGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNjY4ZjY0ZjhhZDQ2YTMwY2QyMzQ0ZTY5OGFlYzFiMjMxNmNkMTU4ODdjZGQ3YmQ2NzE0MGQ0ZWFmMzkyNWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZmE4MTViNWJmOWIzYzI0OWEyNmNlY2QwNmQzZGI3ZTFmZDg0MmFhN2Q4MTUwNTczOWM1MDhmYmI5NTZmN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5MjNmOTQ3OWRkZjg5MWIyYjYyNDdmNjZlZDljOWQ2OTVhZTQxMzQ5ZmEzNDNiZWU0MjUwZWIzMmM5NTdkZDEifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.4.2",
-    "at": "2026-09-08T08:05:55.853Z"
+    "at": "2026-09-14T08:06:17.208Z"
   }
 }

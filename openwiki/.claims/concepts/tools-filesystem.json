@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c7befbb3775aeda33563bd257cf6e945b80d8944117fe0fbee50080e3e6661d4",
+  "pageVersion": "sha256:12937955db570dac8a3bb83d82e43d68adca85e867b078514957544828237526",
   "claims": [
     {
       "id": "claim_4018009140e341f487f6f52cdcbd1a24",
@@ -327,10 +327,70 @@
           "version": "repo-lines-v1:sha256:44735f0766df91732f42273f1b06304d9c4d3c0226a8580b14857bf2fde58982:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlOThmMTQ1OTZlOGIyMTNhM2E3ODc1YzdhMjU5MTA5M2Y4OTMyZTZkZTk1MzFiMTQyMWE2MmZkZTVlYjE2OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjOTgyOGIxMmNlMjllNWQzZWJhZjczZWE3OTEzNGJhZDhiYjU5OWQzZDcwYzZiNzM4YjAxZDlkMTVhMWI5MTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwODVhZTI2ZmE4NGE5NWI5YjZkNTRlODY2MDQyZGQwMmFhODI3YTJhNzM2ODdjMWU2NDA0MjkzNzVkZTZmMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0Njg4MGY2ZGEzMmQ0OTZlMjljNTRjOTY0YTg5MTIzNDc4NzYwNDFiZDE5MTY3MGJlYjIzNzAyN2Y5OGExMGYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_5d56b06b1a9f4c34a5dea2cfa2fd6d16",
+      "statement": "When oversized text tool output is offloaded, the middleware writes it at a sanitized tool-call path, replaces it with a head-and-tail preview and paginated read_file instructions, preserves non-text content blocks, and retains the original ToolMessage if the backend write fails.",
+      "evidence": [
+        {
+          "resource": "repo://libs/deepagents/deepagents/middleware/_message_eviction.py#L25-L34",
+          "version": "repo-lines-v1:sha256:b50af39f0cb1c26dd3a9f7e6bd5e9e6a88940e0751941610b9456ea795a3a3ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkNjNhN2MzZWIzZDFmMjFlYTk3MDAzMTBmMzYyYTk4YjAxYjM0MTQ2MTA1MzZhZjMyODQyNzQwMDQwNGEzN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZGVkYzYzZjU5YmUzNDU5YjcwNzdlODYyMmNhMWEzMDNlYTg4MjRjYzY3NDMxZmNhNTc3YWJkZTRlNWIzNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0ZDQxMTViZTYwMDUxMWEwNTNjN2E4N2M5MzFkZmFlNjc5OGU5YWJhMTdmZmJiNmEyNDg4OGJjYzUyOTE5OTIifQ"
+        },
+        {
+          "resource": "repo://libs/deepagents/deepagents/middleware/_message_eviction.py#L82-L142",
+          "version": "repo-lines-v1:sha256:a2f22c947e9993a54e78bc7852b465bf6a47333c3ee4507879ad90462eb95897:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMzI2Njk4MjY4YWRjNmQwNDcwZWU2YmIyNDk2Y2I2ZGU4YjZmZmRlYzkyMmE1ZDk1YzI4OWRjZGQ3M2EzZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhYWVmZDAwYjA3ZDQzZWU2ZTIwMjE3ZDc0NzBjZGE0NDJkMWJhMWQyZDA4YmQxYzAyMzk3MWJhNzAyYThmNGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5MDQ3MjZiMzkzN2QxYWJjOTEyMjUwM2IxZGY2ZDJkZWNjNDI1NWFjMzdkZDQyZTY0ZmMzZTNmYzlmMTEzMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5OTUxMjVkMmZhYTdmNzBhOTkxNTE0ODc5NDg0ZjcwNzk0NzAzYmRlNGZiZTQ5NGQ1YTA1MGE1NWFiNDNjOTcifQ"
+        },
+        {
+          "resource": "repo://libs/deepagents/deepagents/middleware/filesystem.py#L3282-L3326",
+          "version": "repo-lines-v1:sha256:c180138ce9495953a262e7e38ae850f529a7b904b339c265a4e81f5860f13b83:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MjQ1NTY4ODExNWY0N2E4YTc5NzIzZDA0NDNkNGJiZGNjY2ZkZjFiMGFhMTU0MWFhYTRmYjdmMDliNDlhMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNTY1YTU1OWQxZjA5NmY4YWU0MGRhNjBlNGZiZTJhNDNhOTBjODRlYWVkZGM4NGFkMTJjZmUzYTYyMTEyZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MjBlNjczMzI3N2UzNDVhMzMzYmU0NzJhZGFmMmQ4ZWU2ODk2OGE1MDFjNDEyNmRhMjM5ZWNmMTBmN2U3NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkMjE5MDBmNjMwNjRlOGEyMTI2NzdjN2ZlMDczNzNlOTljMjQ5ZGIzNDBkOTkzOGNkYTAxMzkxOTIxYWEzYzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b169ddbb1ea248b59af341d904335b8a",
+      "statement": "An execute ToolMessage has success status whenever a command actually ran, including a nonzero exit; callers must use the attached ExecuteArtifact exit_code to identify command failure, while validation and unsupported-backend errors have error status and no artifact.",
+      "evidence": [
+        {
+          "resource": "repo://libs/deepagents/deepagents/backends/protocol.py#L830-L847",
+          "version": "repo-lines-v1:sha256:2ba5ff4920bb20a7be2b15240f891cebcd7c37a0320d048425ad4ea1b219df50:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2Yzc4YmEwNjQxMWEwNzJkMDBmYzg4MDJhMmI5MTljN2I1MzU4ZmM1YWQxMjllNzU0NjQ2NmExNjk0YmE1MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkNDViNjdmZThjOWMwZmEyN2YxZTM1ZTEwNjc3MDY1Y2U3ZTA2YTJkMzZlNDIwNzQ0OGNjYzc4NzgzODBiNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhOGI5Y2MwZmJmZGU2Y2ZlMGRiNjFlMTBjOGFmYTkzNzg4NDkxZTY5ZWViZGRhMjJkNWZjOWUzODkxODNlMzYifQ"
+        },
+        {
+          "resource": "repo://libs/deepagents/deepagents/middleware/filesystem.py#L2932-L2941",
+          "version": "repo-lines-v1:sha256:a849f72bcc27ce5fe454b457ed427a694895c80dd4bcb28c7a7467389efc45d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYWJjZDBjYzY5MTNkNGY1MWViMjFlNGY1YWZjMmU5MGY4NmQzNmE0NTBiYjQyY2IwNWM2ZjNlMGQ3MDZmOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMDhhYjg4NjE4NGYxMjdmYjdjZTI4ZjRkYjU1Yzk0N2ViMWZkYWNhMTQyNjBjNTI1Zjg0NGJmMmEyZjQ2ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNTQ0ZjM5MzU1NTU3Y2Y5MTY5MjllMTMzMTMwYzRhOTYzOGUwMzhkZGYyYzZiNmFiNjU4MmY0ZDAyMTU4MjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkZTM4ZmMwY2M1MDE2NDc1YmRlYmJlYWRlMGRmMDM5OTU3ODgwOTY4ODA2MjNjNTg0YzcyY2I0NzY2MjY0YzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a06f7f9e845542c6b24678c7525fd846",
+      "statement": "dcode's filename-based sensitive-file display gate suppresses rendering for recognized credential names, .env variants, and private-key or keystore suffixes, fails closed for an unparsable path, but does not detect secret content in an unrecognized filename.",
+      "evidence": [
+        {
+          "resource": "repo://libs/code/deepagents_code/file_ops.py#L424-L493",
+          "version": "repo-lines-v1:sha256:77ed9bd02acac60aef1acd2f2389d1b7cfdeea3b395c70b852a0cfcfcdd2e782:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiMTc1ZTc4NTE3MDYwOWMxYzRkYmZmZTA4Zjk1NDQ5NmU2MWQ5MWVmYWNhY2VkMjE4YjcxZmU1OGQ4OGQ2ZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ODkwMmViOWQyM2IxYzJkZDlhYTRlYWU0ZjQyNjVhMDFlMzI2ZWQ0Y2JmNTMwNGQwMmJjOTg2NmY0MDkzZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczM2U4NDg3Yzg1ZGZkY2Y5ZmE3YjkzYzc0NmM5NDYyNWFlNDdlMTIwYzc5N2U3OTFlNzM3ZjllZDdmZmM3M2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2OTcyM2RlMTZiMDI2Y2UzM2I2NjFiNzgyYzkxY2JhYTk2MjJmZmE5YTk3MWNjNzQ1YjJjNmMyYjQyMjQ1M2QifQ"
+        },
+        {
+          "resource": "repo://libs/code/deepagents_code/tui/widgets/messages.py#L5547-L5558",
+          "version": "repo-lines-v1:sha256:51258433f050c5ff16ed2d6e0e1000c550911ffba65031f17156720522b1808b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwOTRhODY4NjE0YmVmNGQxNzYyNmVhMjg0Nzk3NTM4YzY5NmQ3NjM0MmNkZDVhNDlmM2NlYWI5NGVkOTJiZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkOTU5OGRiMGJlNDQwOWEyNWQ5MmFiZWE2MjVkMDM1MDhhNmJkNmZlMzg0NmY4MWI0NDk5MzRjNmIzODJlNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyNzc3ZjQ2MmQ5YzFkNGM0Yzk5YTYyNzAyNzM1ZDA3ODcyYTkzMmU1ZDY0NThlOGY3YmI2NTA0M2NkMjkwNGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d1c2be78c1e485b801b611aa012db47",
+      "statement": "dcode's FileOpTracker avoids presenting a fabricated file diff: it marks an unavailable pre-image as untrusted, marks an unavailable post-write or post-edit image as unreadable-after, and identifies byte changes confined to line terminators as having no line-level diff.",
+      "evidence": [
+        {
+          "resource": "repo://libs/code/deepagents_code/file_ops.py#L695-L803",
+          "version": "repo-lines-v1:sha256:7b0566ba49f23214b0a1d33f48c6fb6e38123581d48a76fa354cd35de94d5e01:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5NzA3YzcwOWQ3YTQyZWJlNTBlNjkwOTk2NTU0YWY2MWQ3OTE2ZThmZGNiOTk1ZDRiODViMTFmYTU0MWMzMjM0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2ZWNhMjdiZTQ3ZGYxZTA3OTVkM2ZmZmNjZjZjNGJjMTViZmNkZWVjZWFjZTIxZDkzOTY2NGQ3ZGNhYWU2NDczIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiNzNlZDA3OTMyN2FjMTc3ZWJlYzE5MjFjNWRhMzNhNThkOTIyYTE2NzM2ZTFkNmUzZDFmNWM5NmQzNzg2ZjcxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyNTJmN2FmODNjMzJhMTU0MTVmYmZiNTM1OGIzZDM1YzIyYmYyMjQzMDhlNmY0OGM2ZjI5NWZhYjY5ZjFhYWNkIn0"
+        },
+        {
+          "resource": "repo://libs/code/deepagents_code/file_ops.py#L857-L944",
+          "version": "repo-lines-v1:sha256:42cd09d36708b71fdc97a79672de3b1c1b7833c2a78d93bebf6acf7f05e74b5a:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5N2I0N2JiODFjZTkzY2JhNjdhZmMwODY5OGE4MGNmYTA5M2E4NjY3ZTljOWY5NjUzMzc4MThkNjU3OGQxODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYTg2NWU0Y2M4ZWU5OTgwYWQ1NzRmMDM1NWI0YTdkYzhiZmU3MGFjMTljYjRmZjJhNjUxY2RkMTFkMzE2MmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwYzc4ZTdkZjdjNWY2ZTFkN2QxODMxZWFlMTc1NTIyOGQzMDQ0NmJiZDA2NTk1MjMwYWUzZjI2ZjIzMTZkNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0OWVkMjE5MmIxMzhjNjk4YjE4OGY1NjkzNTMyMzFiOGI4YjE4MTNjMjJkMjIwMDc5OGYwN2MwYjA3MGYxMzIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.4.2",
-    "at": "2026-09-08T08:05:55.853Z"
+    "at": "2026-09-14T08:06:17.208Z"
   }
 }

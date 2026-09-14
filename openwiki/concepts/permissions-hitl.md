@@ -1,11 +1,11 @@
 ---
 type: security and approval concept
-title: Permissions and Human Approval
-description: Explains filesystem permission enforcement and path-scoped HITL, dcode approval modes and shell policy, and Talon's channel-mediated approval lifecycle. Distinguishes tool availability, policy enforcement, and human authorization.
+title: Permissions and Human-in-the-Loop Controls
+description: Explains Deep Agents filesystem permission enforcement and interrupt routing, dcode approval modes, and Talon's persisted tool-approval and channel authorization flows. It distinguishes selective approval from sandboxing and documents fail-closed behavior for scheduled and background work.
 tags: [permissions, human-in-the-loop, security, filesystem, approvals, interrupts, talon, dcode]
 verified:
   - by: openwiki/0.4.2
-    at: 2026-09-08T08:05:55.853Z
+    at: 2026-09-14T08:06:17.208Z
 sources:
   - id: openwiki-source-05106e66a949150d557266a2
     resource: repo://libs/code/deepagents_code/agent.py
@@ -25,100 +25,106 @@ sources:
     resource: repo://libs/deepagents/README.md
   - id: openwiki-source-f1280171b9d75cd28add0ec3
     resource: repo://libs/deepagents/THREAT_MODEL.md
+  - id: openwiki-source-8763dd662d69eb266f3bcaf0
+    resource: repo://libs/talon/deepagents_talon/authorization.py
   - id: openwiki-source-6801a88de6305bc8cbdd259f
     resource: repo://libs/talon/deepagents_talon/host.py
-  - id: openwiki-source-cebe4ea270e21dce4de9b074
-    resource: repo://libs/talon/deepagents_talon/interfaces.py
   - id: openwiki-source-665a21e2fbd09a89d3f13ac0
     resource: repo://libs/talon/deepagents_talon/runtime.py
-generated: { by: "openwiki/0.4.2", at: "2026-09-08T08:05:55.853Z" }
+  - id: openwiki-source-267468fe937003d4716fe6c2
+    resource: repo://libs/talon/deepagents_talon/tool_approvals.py
+  - id: openwiki-source-a69daa62c9a3eb9a49f09bf9
+    resource: repo://libs/talon/tests/test_host.py
+generated: { by: "openwiki/0.4.2", at: "2026-09-14T08:06:17.208Z" }
 ---
 
-# Permissions and Human Approval
+# Permissions and Human-in-the-Loop Controls
 
-Permissions, approval prompts, and tool availability are related but distinct controls. A tool schema can be available to the model while a particular call is rejected at execution time; an interrupt can pause an otherwise permitted call; and an approval is not a general sandbox boundary. See [filesystem tools](/openwiki/concepts/tools-filesystem.md), [configuration layering](/openwiki/concepts/config-layering.md), [Talon](/openwiki/integrations/talon.md), and [security](/openwiki/operations/security.md).
+Permissions, interrupts, and authorization answer different questions. A tool can remain visible to the model while its call is rejected at execution; an interrupt can ask a person to decide before a configured call proceeds; neither replaces containment provided by the backend or sandbox. See [backends](/openwiki/concepts/backends.md), [filesystem tools](/openwiki/concepts/tools-filesystem.md), [Talon](/openwiki/integrations/talon.md), and [security](/openwiki/operations/security.md).
 
-## Boundary model and enforcement locations
+## Security boundary
 
-Deep Agents follows a **trust-the-LLM** model: an agent can do anything its installed tools permit. Meaningful containment therefore belongs in the tool implementation, backend, or sandbox—not in prompt instructions asking the model to behave. HITL is opt-in and only covers calls configured to interrupt. In particular, `StateBackend` cannot execute shell commands; `LocalShellBackend` is an explicit opt-in with substantially more power.
+Deep Agents follows a **trust-the-LLM** model: the agent can do what its installed tools allow. Put security boundaries in tool implementations, the filesystem backend, process isolation, credentials, and network policy—not in instructions asking the model to self-police. HITL is opt-in selective routing around configured tools. `StateBackend` does not expose shell execution; `LocalShellBackend` is an explicit, more powerful opt-in.
 
-| Question | Control | Enforcement point |
+| Question | Control | Enforcement location |
 | --- | --- | --- |
-| Can the model propose a call? | Tool visibility / installed schemas | Agent construction |
-| May a filesystem operation affect this path? | `FilesystemPermission` | `FilesystemMiddleware` and filesystem tool execution |
-| Must a person decide before a configured call proceeds? | `HumanInTheLoopMiddleware` / `interrupt_on` | Graph routing before tool execution |
-| May a dcode shell command run without an interactive pause? | Approval mode or `ShellAllowListMiddleware` | dcode HITL routing or inline tool-call middleware |
-| How is a Talon decision obtained? | `ToolApprovalHandler` | Channel host and runtime resume loop |
+| May the model propose a call? | Installed tool schemas | Agent construction |
+| May this filesystem effect occur? | `FilesystemPermission` | Filesystem tool before backend access |
+| Must a person decide before a configured call? | `HumanInTheLoopMiddleware` and `interrupt_on` | Graph routing before tool execution |
+| Which Talon tools are gated for this invocation? | `ApprovalSnapshot.interrupt_on` | Talon's graph construction |
+| Who may resolve a Talon channel prompt? | Pending approval binding | `TalonHost` |
 
-A denied tool call may still be visible in the model transcript: it returns an error instead of performing its effect, so the model can adapt. For bulk filesystem reads, individual denied result entries are removed; the control is still execution/result enforcement rather than schema hiding.
+A filesystem denial is enforcement, not schema hiding: the model can receive the resulting error and adapt. Bulk read result filters similarly remove denied entries rather than concealing the existence of the tool.
 
 ## SDK filesystem permissions
 
-A `FilesystemPermission` rule contains read and/or write `operations`, absolute glob `paths`, and a `mode`:
+`FilesystemPermission` is an ordered rule containing read and/or write `operations`, absolute glob `paths`, and an `allow`, `deny`, or `interrupt` mode.
 
-| Mode | Effect |
+| Mode | Result |
 | --- | --- |
-| `allow` | The matching operation proceeds; it is the default. |
+| `allow` | The matching operation proceeds; this is also the no-match default. |
 | `deny` | The tool returns a permission-denied error without doing the operation. |
 | `interrupt` | Graph assembly arranges a human approval interruption for a matching call. |
 
-Patterns must begin with `/`; `..` is forbidden after backslash normalization; and `~` is rejected as unsupported. Resolution is ordered and first-match-wins: rules for another operation are skipped, and no match is `allow`. Put a more-specific exception before a broad rule.
+Patterns must start with `/`; `..` is forbidden after slash normalization; and `~` is rejected as unsupported. Permission lookup skips rules for other operations and uses **first match wins**, so place narrow exceptions before broad rules.
 
-Filesystem tools validate paths and perform their permission check before calling the backend. `FilesystemMiddleware` itself only enforces denial and filters results—it does not pause execution. The separate interrupt bridge is important: an approval cannot override a tool-level `deny`, because a resumed or edited call re-enters the tool and is checked again.
+Filesystem tools validate the path and check permission before calling the backend. `FilesystemMiddleware` enforces denials and filters bulk results, but does not itself pause a call. The separate interrupt bridge means an approval cannot override denial: an approved or edited call re-enters the tool and receives its normal pre-execution check.
 
-### Bulk reads and deletion
+### Bulk access and delete are conservative
 
-`ls`, `glob`, and `grep` can return many paths. Their result filters exclude entries whose individual read permission is `deny`; entries with `interrupt` pass through because the relevant approval occurs before the tool runs. A direct operation rooted at a denied path returns an error rather than silently becoming a partial operation.
+`ls`, `glob`, and `grep` may return many paths. Their result filters drop entries whose individual read permission is `deny`; `interrupt` entries pass through because approval is evaluated before the tool runs.
 
-Deletion is stricter because it may be recursive. When a target may have descendants, every deny-write pattern that could match the target or its subtree blocks deletion irrespective of declaration order. This prevents an earlier broad allow from defeating a later protected descendant. The code uses backend listings to distinguish a confirmed leaf file from a possible directory; unavailable or ambiguous backend information is treated conservatively. Once a target is confirmed as a leaf, ordinary first-match resolution applies. Wildcard-overlap logic permits demonstrably separate siblings, such as deleting `/work/notes.txt` under a deny for `/work/*.log`, but fails closed when overlap is possible.
+Delete needs stronger handling because a target can be a directory. If the target may have descendants, any deny-write pattern that could overlap the target or its subtree blocks the delete regardless of rule order. Missing listing support or ambiguity is treated as potentially recursive. Only a backend-confirmed leaf uses ordinary first-match resolution, while patterns provably limited to a separate sibling need not block it.
 
 ## Permission-derived HITL
 
-`_build_interrupt_on_from_permissions` converts interrupt-mode filesystem rules into the `interrupt_on` mapping used by `HumanInTheLoopMiddleware`. It returns `{}` if no rule requests interruption. For each filesystem tool that could be affected, it creates an `InterruptOnConfig` with `approve`, `edit`, `reject`, and `respond` and a per-call `when` predicate.
+`_build_interrupt_on_from_permissions` turns interrupt-mode rules into the `interrupt_on` mapping consumed by `HumanInTheLoopMiddleware`; it returns an empty mapping when no rule requests interruption. Each affected filesystem tool receives an `InterruptOnConfig` that allows `approve`, `edit`, `reject`, and `respond`, plus a per-call predicate.
 
-`create_deep_agent` merges this derived mapping with caller-provided `interrupt_on` for both the main agent and its general-purpose subagent. It installs a single `HumanInTheLoopMiddleware` only when the merged map is non-empty, while independently giving the original rules to `FilesystemMiddleware`.
+`create_deep_agent` merges this derived map with caller-supplied `interrupt_on` for the main agent and general-purpose subagent. It adds one `HumanInTheLoopMiddleware` only when the main merged map is non-empty, while passing the original rules separately to `FilesystemMiddleware`.
 
-- **Exact-path tools**—`read_file`, `write_file`, and `edit_file`—interrupt only when normal first-match resolution says `interrupt`. A prior matching `deny` wins, so no unnecessary prompt is displayed.
-- **Bulk tools**—`ls`, `glob`, `grep`, and `delete`—interrupt when their search subtree can overlap an interrupt-rule anchor. A missing bulk path fires conservatively. `.` and other current-directory aliases normalized as `/.` are treated as `/` to prevent a bypass.
-- For `glob`, the predicate also considers `pattern`: an absolute pattern can redirect the search root, while a relative pattern containing `..` cannot be safely localized and is gated.
+- **Exact-path tools**—`read_file`, `write_file`, and `edit_file`—interrupt only if normal first-match evaluation produces `interrupt`; an earlier `deny` does not prompt.
+- **Bulk tools**—`ls`, `glob`, `grep`, and `delete`—interrupt if their search subtree can overlap an interrupt-rule anchor. A missing path interrupts conservatively, and current-directory aliases normalized to `/.` are treated as `/`.
+- For `glob`, the predicate separately gates its `pattern`: an absolute pattern can change the root, and a relative pattern containing `..` is not safely localizable.
 
 ```mermaid
 flowchart TD
-    Call["Filesystem tool call"] --> DenyCheck{"Path resolves to deny"}
-    DenyCheck -->|Yes| Denied["Return permission error"]
-    DenyCheck -->|No| InterruptCheck{"Interrupt predicate fires"}
-    InterruptCheck -->|No| Run["Run tool against backend"]
-    InterruptCheck -->|Yes| Pause["Pause for human decision"]
-    Pause --> Decision{"Human decision"}
-    Decision -->|approve or edit| Recheck["Recheck permission in tool"]
-    Decision -->|reject or respond| Skip["Skip tool execution"]
+    Call["Filesystem tool call"] --> Gate{"Permission resolves to deny"}
+    Gate -->|Yes| Denied["Return permission error"]
+    Gate -->|No| Interrupt{"Interrupt predicate fires"}
+    Interrupt -->|No| Run["Run tool against backend"]
+    Interrupt -->|Yes| Pause["Pause for human decision"]
+    Pause --> Choice{"Decision"}
+    Choice -->|approve or edit| Recheck["Recheck permission in tool"]
+    Choice -->|reject or respond| Skip["Skip tool execution"]
     Recheck --> Run
     Run --> Filter["Filter denied bulk entries"]
 ```
 
-Caption: Filesystem denial is enforced by the tool, while path-scoped approval is graph routing before it.
+Caption: Filesystem denial is tool enforcement; path-scoped HITL is graph routing before it.
 
-## dcode approval modes and shell policy
+## dcode approval modes
 
-`ApprovalMode` is a per-session policy: `manual` pauses every gated call, `auto` enables classifier-backed review for an eligible graph, and `yolo` bypasses the approval gate. Invalid or non-string inputs coerce to `manual`. The Shift+Tab cycle is Manual → Auto → YOLO → Manual when available; Auto is omitted when ineligible, YOLO when `startup.yolo_switcher` is disabled, and exiting YOLO always returns to Manual.
+dcode's per-session `ApprovalMode` has three policies: `manual` pauses every gated call, `auto` permits only the Auto review path for an eligible graph, and `yolo` bypasses this approval gate. Invalid values coerce to `manual`. The Shift+Tab sequence is Manual → Auto → YOLO → Manual when both alternatives are eligible; unavailable Auto or a disabled YOLO switcher is omitted, and exiting YOLO always returns to Manual.
 
-The live value is a per-thread LangGraph Store record in `("deepagents_code", "approval_mode")`, keyed by a SHA-256 hash of the thread ID. Missing stores, malformed records, bad keys, and read errors return `None`, which callers interpret as Manual. This makes loss or corruption of control state fail closed rather than silently enabling autonomous execution.
+The live mode is stored per thread in the LangGraph Store namespace `("deepagents_code", "approval_mode")`, with a SHA-256 thread-ID key. Missing Store access, invalid keys, malformed records, and read failures resolve to `None`, which callers treat as Manual. `AsyncApprovalHITLMiddleware` rereads that live mode after the model response and supplies stock HITL with a transient, process-local `_RoutingDecision`; it is not checkpointed and cannot be fabricated through graph input. Synchronous operation warns and falls back to Manual.
 
-`_add_interrupt_on` registers dcode's side-effecting or external-access tools—`execute`, write/edit/delete, web tools, `task`, async-subagent controls, and non-read-only MCP tools—with a shared approval predicate and approve/reject decisions. The predicate honors a prior trusted hook decision, bypasses for YOLO, and allows an Auto bypass only for an Auto-eligible graph; otherwise it interrupts. `AsyncApprovalHITLMiddleware` asynchronously rereads the live mode after the model response and passes stock HITL a transient `_RoutingDecision`. That private, in-process marker is neither checkpointed nor forgeable through serialized graph input; synchronous use warns and falls back to Manual.
+`_add_interrupt_on` registers side-effecting or external-access tools—shell execution, writes/edits/deletes, web tools, task delegation, async-subagent controls, and MCP tools that are not coherently read-only—with approve/reject configurations. The shared predicate honors a trusted hook decision, bypasses in YOLO, permits Auto only on an eligible graph, and otherwise interrupts.
 
-Auto is not a blanket allowlist. `AutoModeHITLMiddleware` applies deterministic policy followed by classifier review: classifier-allowed calls can continue, policy-denied or classifier-unavailable calls become error messages, and `require_human` calls escalate to an approval prompt. Its deterministic shell allowance is deliberately narrow: it permits fixed repository commands or configured command entries only after rejecting shell control syntax and broad executables or wildcard entries.
+Auto is not a general allowlist. `AutoModeHITLMiddleware` combines deterministic policy and classifier review: classifier-allowed calls continue; policy-denied or classifier-unavailable calls become error messages; and `require_human` calls escalate for review. `ask_user` is also distinct from tool approval: it pauses within its own tool to gather answers. Only a complete, bounded string-answer response tied to trusted thread, turn, and tool-call identities gets an `AskUserAuthorizationReceipt`; cancellation, coercion, malformed data, and answer-count mismatch do not authorize later Auto behavior.
 
-For non-interactive dcode operation, `interrupt_shell_only=True` disables HITL only when a restrictive shell allow-list is available, then installs `ShellAllowListMiddleware`. It checks `execute` before execution and returns an error `ToolMessage` for a command outside the list, avoiding an interrupt/resume cycle. If no restrictive list can be resolved, dcode logs a warning and retains normal HITL; an empty list is invalid, and the unrestricted `SHELL_ALLOW_ALL` sentinel must use `auto_approve=True` instead. `auto_approve=True` disables all HITL interruptions. Patch Tool Calls from the code interpreter bypass `interrupt_on`/HITL altogether, so `InterpreterConfig.ptc` is their effective control.
+## Talon approvals: exact-name policy, not a sandbox
 
-## Talon: approvals mediated by the originating channel
+Talon is experimental. At startup, `DeepAgentRuntime` reads an `ApprovalSnapshot` from a `ToolApprovalStore` and uses its enabled exact tool names to construct `interrupt_on` entries that offer only approve/reject. Unspecified names do **not** prompt. The default policy enables prompts for `update_tool_approvals`, `delete_conversations`, `update_mcp_server`, and `start_async_task`.
 
-Talon is an experimental runtime that translates graph interrupts into a channel conversation rather than exposing a local approval UI. `DeepAgentRuntime` invokes the graph asynchronously, detects `__interrupt__` values, obtains one decision for each interrupt, builds LangGraph `Command(resume=...)` payloads for every action request, and repeats for at most `DEFAULT_MAX_APPROVAL_ROUNDS` (50). A missing interrupt ID or an all-unresumable batch is an error rather than an implicit approval.
+The policy is a bounded JSON mapping of exact, non-wildcard names to booleans. The store refuses malformed, oversized, non-regular, and symlink files; its revision is the SHA-256 of the file bytes. Updates validate the complete batch and use the expected revision under a lock, reporting conflict rather than overwriting a concurrent change. A saved policy is an invocation boundary: tools expose active and persisted revisions separately, and a successful change is available on the next invocation. An `update_tool_approvals` call additionally requires both a live invocation snapshot and the runtime's `APPROVAL_OPERATOR` marker.
 
-`interrupt_on_with_env_overlay` merges a supplied map with comma-separated tool names from `DEEPAGENTS_TALON_INTERRUPT_ON_TOOLS`; the environment overlay wins for duplicate names. When the MCP configuration update tool is present, Talon adds an approve/reject gate unless `MCP_CONFIG_AUTO_APPROVE_ENV=true`; async-subagent tools are added by default when those agents exist.
+This policy gates only tool names explicitly set to `true`. Setting a name to `false` disables the prompt; it is not authorization. It does not constrain an un-gated tool, its implementation, the local shell backend, credentials, external services, or a compromised channel identity. Configure backend isolation and tool availability independently, and do not treat an approval prompt as proof that a call is safe.
 
-For a channel turn, `TalonHost` passes an approval callback through `AgentRequest`. The host stores a pending future by agent conversation, posts the tool names and argument preview, and resumes it from an approve/reject reply or a thumbs-up/thumbs-down reaction. A text reply is accepted only from the sender that started the run when that identity is known. A reaction additionally must match the provider, conversation, exact approval-prompt message, and sender. Invalid replies re-prompt; mismatches are ignored and logged. The implementation logs stable references by default, with raw approval identifiers only if `DEEPAGENTS_TALON_APPROVAL_LOG_RAW_IDS=true`.
+### Interrupt to channel decision
 
-Talon fails closed where no interactive channel operator exists: scheduled (`trigger == "cron"`) calls and channel calls without an approval handler receive reject decisions with explanatory messages. Approval interrupt and resolution events record action count, names, a stable conversation reference, interrupt ID, trigger, decision, and resolution.
+When the graph returns `__interrupt__`, the runtime collects the interrupt ID and action requests, asks the request's `ToolApprovalHandler`, and builds a LangGraph `Command(resume=...)` with an approve or reject decision per action. It continues this loop for at most 50 approval rounds. Missing interrupt IDs are skipped, but an interrupt batch with no resumable IDs fails rather than proceeding. The invocation keeps its graph reference while waiting, so a concurrent graph replacement does not alter that pending resume.
+
+For channel turns, `TalonHost` provides the handler. It retains one pending future keyed by the agent conversation, sends the operator a prompt naming calls and showing their argument preview, then accepts text (`approve`/`deny` or thumbs variants) or a reaction. Text replies are accepted only from the initiating sender when an identity is available; malformed text re-prompts. Reactions must also match the channel provider, conversation, prompt message ID, and sender. Mismatches are ignored. Audit events use stable references by default; `DEEPAGENTS_TALON_APPROVAL_LOG_RAW_IDS=true` opts into raw identifiers.
 
 ```mermaid
 sequenceDiagram
@@ -131,25 +137,24 @@ sequenceDiagram
     Runtime->>Graph: async invoke
     Graph-->>Runtime: approval interrupt
     Runtime->>Host: ToolApprovalRequest
-    Host->>Channel: prompt actions and arguments
-    Channel->>Host: approve or reject reply or reaction
+    Host->>Channel: prompt with actions
+    Channel->>Host: validated approve or reject
     Host-->>Runtime: decision
-    Runtime->>Graph: Command resume decisions
+    Runtime->>Graph: Command resume payload
 ```
 
-Caption: Talon carries a graph approval interruption over the same channel that initiated the conversation and resumes only after a validated decision.
+Caption: Talon translates a configured graph interrupt into a decision from the originating channel and then resumes that graph.
 
-## `ask_user` is not an approval gate
+### Scheduled, background, and authorization flows
 
-`AskUserMiddleware` supplies an `ask_user` tool for text, multiple-choice, and multi-select questions. The tool calls LangGraph `interrupt()` during tool execution and resumes into a `ToolMessage`; it does not approve another tool call. Answer parsing rejects mismatched counts, represents cancellation as successful `(cancelled)` answers, and converts malformed data to explicit error answers.
+Talon fails closed when it cannot obtain an interactive approval: requests with `trigger == "cron"`, requests marked `background_delivery`, and calls without an approval handler receive a reject decision and the gated tool is skipped. The runtime also sets `APPROVAL_OPERATOR` only for a request carrying the strict boolean operator marker that is neither cron nor background delivery. Scheduled background follow-ups deliberately receive neither approval nor authorization handlers, avoiding a prompt bound to an unanswerable scheduled thread.
 
-Only genuinely answered, bounded string responses with trusted thread, turn, and tool-call identity receive an `AskUserAuthorizationReceipt`; coercions, cancellations, and errors do not. Auto mode requires that receipt instead of treating arbitrary text as authorization. Middleware that catches exceptions around tool calls must re-raise `GraphBubbleUp`, because swallowing the `GraphInterrupt` would break the interaction.
+MCP OAuth authorization is a separate host-mediated flow, outside model context. Runtime code binds an optional authorization handler to a request. The host sends an authorization URL or device code to the initiating channel, and awaits a callback URL only while its `AuthorizationBinding` matches the active invocation and has not expired. The provider, channel conversation, and initiating sender must match; other senders or channels cannot finish the flow. Completion or failure clears the binding, and stopping the conversation cancels pending authorization.
 
-## Operational checklist and tests
+## Operational checklist and focused tests
 
-- Use absolute, literal-leading protected anchors such as `/secrets/**`; leading-wildcard interrupt patterns anchor at `/` for bulk overlap and can prompt nearly every bulk call.
-- Test direct paths and bulk roots, including omitted paths, `.`, absolute glob patterns, and `..` in a relative glob pattern. Test directory deletion separately from a confirmed leaf.
-- Treat `interrupt_on` as selective approval routing, not a replacement for backend sandboxing or filesystem denial. Review interpreter PTC separately.
-- For Talon deployments, configure gates before relying on them, ensure channels provide stable message/sender identities for reaction approvals, and expect cron/no-handler execution to deny gated calls.
-
-Focused coverage includes `libs/deepagents/tests/unit_tests/test_permissions.py` for validation, precedence, bulk bypass protection, and delete overlap; `libs/code/tests/unit_tests/test_approval_mode.py` for fail-closed Store behavior; and Talon's runtime and host tests for resume payloads, channel decisions, mismatch rejection, and cron denial.
+- Use literal-leading protected anchors such as `/secrets/**`. An unanchored interrupt pattern can conservatively prompt nearly all bulk calls.
+- Test direct and bulk paths, including omitted paths, `.`, absolute glob patterns, and `..` in a relative glob pattern. Test directory deletion separately from a confirmed leaf.
+- Treat `interrupt_on` and Talon `tools.json` as selective approval configuration, never as a replacement for sandboxing, tool minimization, or credential isolation.
+- For Talon, review the exact enabled names, protect the policy file, arrange stable channel sender/message identities, and expect cron/background/no-handler execution to reject gated calls.
+- Exercise the SDK permission tests for precedence, bulk bypass resistance, and recursive delete overlap; Talon's runtime tests for resume and cron rejection; host tests for reply/reaction identity checks; and tool-approval tests for policy-file validation, CAS, and operator authorization.

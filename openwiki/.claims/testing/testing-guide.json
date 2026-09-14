@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e6c4304f01bd37b083890aa537e1216bbbe714d6c216d6c84ccba53838d7ef78",
+  "pageVersion": "sha256:b4bbc26e5371d0097356753a89e964f8331d2a31516910dcc4c1d62ee34143ed",
   "claims": [
     {
       "id": "claim_ba483a6bfba643e7bb12e38c42644451",
@@ -257,10 +257,20 @@
           "version": "repo-lines-v1:sha256:4009f78dd0f443d449e4fc18785d5476596863450d34bd4fce94f7c63f995778:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZDJjOTk1MmIzYThhMjAyMzY0NGNlOGNhMGFiNDczNWRiZTgzYzUxYzg2NWJhZmE3MjU5YzE4YTg0YTQ2NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5YTBhOGEwMmVjMDE0NjFhMzJiMDFjODE0YTg0ODkxNDI2OGI3MGM3NWMyYzM0NmU2YjY2MTM5YmJiYzdhZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4OTg0MjU0NjdiNjFmMTU4NDA4ZTM3NTAwZWUyZTUwMmVjMmNhMTY0ZDc5NTA3ZWUzOThlZTQ1N2U3N2Y0YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5OTQyNjI2Y2UwZWIwZjAxOWUyYWQ0MTJmZWEzODA5OTg5N2U4NTAzMWY4MDQyMDQ2OGNlNDQwMDJjZTNlNDMifQ"
         }
       ]
+    },
+    {
+      "id": "claim_d7450ca6859a4dd999629761c94db1ac",
+      "statement": "The reusable CI unit-test matrix runs Deep Agents and ACP on Python 3.11 through 3.14, adds a Deep Agents Windows 3.13 configuration, runs dcode and Talon on Python 3.12 through 3.14, and runs evals on Python 3.12 and 3.13.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L324-L369",
+          "version": "repo-lines-v1:sha256:73d4990fe53d82b86a311475d52dbed862273da95ea97e554b27b011dc6a4daa:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NGJiYjQ3YTZjOTNlMzg1ZGIzY2Y2MGM4YjAxMzc1MzIxMzUwMjRlZGE5NmUzMDE1MDBiMmZmODU5NThiNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5Y2EzMzZhMTQ2OGI2MTNkY2I4ZTVhZTc5YWM3ZWU1ODhjYmM5YTgxNjM3NDFmYjA3Y2Q1ZjE3YmM1NzU4OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkNWRmYjczNzQ3MjhlYzYxMDQyNWQ4Yjc1N2JiNmYxMDk4MDA4ZjdhNzQ4Mjc0ZWJkOWM4YjE5NzZmZmQ3YzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmOTkwNzJiNmFiYzE4MjdjZjI1NDFjNDJkODgwY2ZjMjU4ODZkMjc4ZDM2MWM3MDQxMGIyZTU0MDk1MjEzMzcifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.4.2",
-    "at": "2026-09-08T08:05:55.853Z"
+    "at": "2026-09-14T08:06:17.208Z"
   }
 }

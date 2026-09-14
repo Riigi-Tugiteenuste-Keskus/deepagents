@@ -1,20 +1,24 @@
 ---
 type: concept
-title: Tool Surface, Filesystem, and Execution
-description: How Deep Agents and dcode compose the model-visible tool surface, route filesystem requests through backends, and separate capability checks from permissions and human approval.
+title: Tools and Filesystem Access
+description: How Deep Agents assembles model-visible tools, exposes backend filesystem and shell capabilities, offloads large results, and keeps visibility distinct from per-call authorization.
 tags: [tools, filesystem, execution, middleware, backends, permissions, mcp]
 verified:
   - by: openwiki/0.4.2
-    at: 2026-09-08T08:05:55.853Z
+    at: 2026-09-14T08:06:17.208Z
 sources:
   - id: openwiki-source-44654f7b6bdd46e6f9dd122c
     resource: repo://libs/code/deepagents_code/_constants.py
   - id: openwiki-source-05106e66a949150d557266a2
     resource: repo://libs/code/deepagents_code/agent.py
+  - id: openwiki-source-a12868876b60484607797187
+    resource: repo://libs/code/deepagents_code/file_ops.py
   - id: openwiki-source-f6d553e7afdf54acac36e7d3
     resource: repo://libs/code/deepagents_code/mcp_tools.py
   - id: openwiki-source-3300d75e0c132882e2e3b4ce
     resource: repo://libs/code/deepagents_code/tool_catalog.py
+  - id: openwiki-source-757c2a7976ead67a5fbe1e5c
+    resource: repo://libs/code/deepagents_code/tui/widgets/messages.py
   - id: openwiki-source-e7c7a0d6e6f2fa82362f1c56
     resource: repo://libs/deepagents/deepagents/_tools.py
   - id: openwiki-source-f84c83d6fab6028c94be90bc
@@ -25,49 +29,51 @@ sources:
     resource: repo://libs/deepagents/deepagents/graph.py
   - id: openwiki-source-0fb4155c19dd248acd3ffe4f
     resource: repo://libs/deepagents/deepagents/middleware/_fs_interrupt.py
+  - id: openwiki-source-9841bc6daf811e4615c54a88
+    resource: repo://libs/deepagents/deepagents/middleware/_message_eviction.py
   - id: openwiki-source-8b1aaf77fc0430fd00711a73
     resource: repo://libs/deepagents/deepagents/middleware/_tool_exclusion.py
   - id: openwiki-source-fed4b84a38685f37e58018c5
     resource: repo://libs/deepagents/deepagents/middleware/filesystem.py
   - id: openwiki-source-739ca0771331dc9b5a7d7fbc
     resource: repo://libs/deepagents/tests/unit_tests/test_file_system_tools.py
-generated: { by: "openwiki/0.4.2", at: "2026-09-08T08:05:55.853Z" }
+generated: { by: "openwiki/0.4.2", at: "2026-09-14T08:06:17.208Z" }
 ---
 
-# Tool Surface, Filesystem, and Execution
+# Tools and Filesystem Access
 
-A tool's presence is not one authorization decision. The system deliberately separates **assembly and visibility** (schemas bound for the model), **backend capability** (operations the resolved backend can perform), and **permission or approval** (whether a particular call may proceed). A visible tool can therefore still return a capability or permission error, or pause for review.
+A tool's presence is not an authorization decision. Deep Agents separates **tool assembly and visibility** (what schemas are bound to the model), **backend capability** (what the resolved backend can do), and **authorization outcomes** (deny or human interruption for an individual call). Thus, a visible tool may still be rejected at its call boundary, denied by a filesystem rule, or paused for review.
 
 ```mermaid
 flowchart TD
-  Builtins["Middleware built-ins"] --> Candidate["Candidate tool registry"]
-  Caller["Caller and dcode tools"] --> Candidate
-  MCP["Loaded MCP tools"] --> Candidate
-  Candidate --> Capability["Backend capability filtering"]
+  Builtins["Middleware built-ins"] --> Candidates["Candidate tool registry"]
+  Caller["Caller and dcode tools"] --> Candidates
+  MCP["Loaded MCP tools"] --> Candidates
+  Candidates --> Capability["Backend capability filter"]
   Capability --> Exclusion["Profile exclusions"]
-  Exclusion --> Visible["Model-visible request tools"]
+  Exclusion --> Visible["Model-visible tools"]
   Visible --> Call["Model tool call"]
-  Call --> Guard["Approval and permission checks"]
+  Call --> Guard["Permission or approval"]
   Guard --> Backend["Backend operation"]
 ```
 
-This diagram distinguishes composition-time visibility from per-call enforcement.
+This flow shows that model visibility, backend capability, and authorization are separate control points.
 
 ## Tool assembly and visibility
 
-`create_deep_agent` composes a middleware stack that contributes filesystem tools and, when configured, subagent delegation tools; caller `tools=` join that construction. In dcode, extension ownership is resolved before `create_deep_agent`: an extension replaces a colliding supplied tool or middleware, its units are added, and extension runtime middleware is installed. A name should therefore have one intended owner in a dcode configuration.
+`create_deep_agent` builds a middleware stack containing filesystem tools and, when configured, subagent delegation tools; caller-supplied `tools=` join that construction. The normal core ordering puts `FilesystemMiddleware` ahead of subagent, summarization, and patching middleware, while caller middleware is inserted before the profile and caching tail. In dcode, extension ownership is resolved before `create_deep_agent`: an extension replaces colliding supplied tools or middleware, contributes its own units, and installs runtime middleware. A configured tool name should therefore have one intended owner.
 
-Profiles can rewrite descriptions and suppress tool names. Description overrides copy and rewrite dict tools and `BaseTool` instances, but leave plain callables alone rather than mutating or wrapping caller-owned values. With non-empty `excluded_tools`, graph construction appends `_ToolExclusionMiddleware` after custom middleware. It removes excluded names from sync and async model requests and rejects an emitted excluded call with `Error: <name> is not available.` The second check is necessary because the tool executor still registers and dispatches tools by name. Exclusion keeps advertised and callable surfaces consistent; it is not an authorization boundary.
+Profiles can rewrite descriptions and suppress names. Description overrides copy and rewrite dict tools and `BaseTool` instances without mutating caller-owned objects; ordinary callables are retained unchanged. When a profile has `excluded_tools`, graph assembly appends `_ToolExclusionMiddleware` after custom middleware. It removes excluded names from both synchronous and asynchronous model requests, then rejects a matching emitted call with `Error: <name> is not available.` The second check is needed because the executor still has registered tools and dispatches by emitted name. This is consistency between advertised and dispatchable tools, not an authorization boundary.
 
 ### dcode catalog and MCP tools
 
-The `dcode tools list` command and interactive `/tools` command enumerate real bound tools instead of maintaining a second catalog. They compile a CLI agent with an offline placeholder model, then inspect its bound tool node; no credentials or model network call are needed. The catalog forwards the filesystem allowlist. Since filesystem middleware does not instantiate disallowed tool factories, enumeration should already be limited; a defensive leak check logs an error and deliberately returns the unfiltered list if that invariant fails.
+`dcode tools list` and the interactive `/tools` command inspect an agent compiled with an offline placeholder chat model, then read its bound tool node. This avoids credentials and model-network calls and makes displayed names and descriptions follow the real bound surface. The catalog passes the filesystem allowlist through. Since filesystem middleware does not instantiate an omitted tool, enumeration should already be limited; a defensive leak check logs an error and returns the unfiltered list if that invariant fails.
 
-MCP discovery is a separate source of tools. dcode wraps each remote tool as an asynchronous `StructuredTool` backed by `MCPSessionManager`; it normalizes arguments, calls the original remote name through that server session, and retains provenance metadata. Optional prefixing sanitizes server and tool names for providers, enforces a 64-character maximum, and gives changed or overlong names a deterministic SHA-256-derived suffix. Discovery is bounded and concurrent, while its server information remains in configuration order and its combined tools are name-sorted. Unavailable servers report status rather than silently contributing no tools.
+MCP is another tool source. dcode wraps each remote tool as an asynchronous `StructuredTool` backed by `MCPSessionManager`: the wrapper normalizes arguments, calls the original remote name through its server session, and records server and original-name provenance. Optional prefixing sanitizes server and tool names for provider constraints, caps names at 64 characters, and appends a deterministic SHA-256-derived suffix when a name changes or is too long. Discovery is bounded and concurrent, but returns server information in configuration order and the combined available tools sorted by name; unavailable servers contribute status, not tools.
 
 ## Filesystem middleware and backend contract
 
-`FilesystemMiddleware` owns model-facing filesystem tools and accepts an initialized `BackendProtocol` instance, defaulting to ephemeral `StateBackend`. The backend owns storage and filesystem operations; middleware validates inputs, applies policy, formats `ToolMessage` output, and manages context eviction. A callable backend factory is rejected: callers must pass an initialized backend instance.
+`FilesystemMiddleware` owns model-facing filesystem tools. It accepts an initialized `BackendProtocol` instance and otherwise creates ephemeral `StateBackend` storage; a backend factory is rejected. The backend owns storage and filesystem operations, while middleware validates tool inputs, applies its policy, formats `ToolMessage` output, adjusts request tool visibility, and manages context eviction. `CompositeBackend` routes file operations by longest matching path prefix, with unmatched paths served by its default backend.
 
 The fixed filesystem vocabulary is `ls`, `read_file`, `write_file`, `edit_file`, `delete`, `glob`, `grep`, and `execute`.
 
@@ -82,49 +88,61 @@ The fixed filesystem vocabulary is `ls`, `read_file`, `write_file`, `edit_file`,
 | `grep` | Search literal text. |
 | `execute` | Run a command only when the backend provides shell execution. |
 
-Backends return structured results rather than preformatted text. `ReadResult` validates pagination at construction: window fields must occur together, bounds must be forward and within `total_lines`, and `next_offset` must be the line immediately after the returned window. Middleware, not the backend, adds line-number gutters and continuation rows for very long lines. `GrepResult` and `GlobResult` can carry valid but incomplete matches with `truncated=True`; callers must not interpret truncation as a hard failure or proof that no additional matches exist.
+Backends return structured results rather than preformatted text. `ReadResult` validates pagination metadata when constructed: window fields occur together, bounds are forward and within `total_lines`, and `next_offset` resumes immediately after the returned window. The middleware—not the backend—adds line-number formatting. `GrepResult` and `GlobResult` may contain valid partial matches with `truncated=True`; truncation is not a hard failure and does not prove no further matches exist.
 
-### Allowlist, capabilities, and request lifecycle
+### Allowlist and capability lifecycle
 
-`FilesystemMiddleware(tools=...)` is a visibility allowlist, not a permission policy. `None` and `"all"` opt into all names; a list constructs only listed factories, so omitted tools never reach the dispatchable node. An explicit list must include `read_file`, otherwise construction raises `ValueError`.
+`FilesystemMiddleware(tools=...)` is a visibility allowlist, not an authorization policy. `None` and `"all"` enable all tool factories; an explicit list constructs only listed factories, so an omitted name never reaches the dispatchable node. An explicit list must contain `read_file`, or construction raises `ValueError`.
 
-Before both sync and async model calls, the middleware filters tools that the resolved backend cannot serve. `execute` requires `SandboxBackendProtocol`; `delete` requires a backend implementation rather than the protocol's default `NotImplementedError`. If `execute` somehow reaches its implementation without support, it returns an execution-not-available error. This request pass also rewrites `grep` and `execute` descriptions for the active search/execution tools and, when execution is active, adds composite-backend shell-path routing guidance.
+Before every synchronous or asynchronous model call, `_filter_unsupported_tools_and_apply_prompt` removes filesystem tools the resolved backend cannot serve. `execute` requires `SandboxBackendProtocol`; `delete` requires a backend implementation rather than the protocol default. The same pass reconciles `grep` and `execute` descriptions to the active set and, when execution is active, appends virtual-to-host route guidance. An allowlist cannot manufacture an absent backend capability. If `execute` reaches its implementation without capability, it returns an execution-not-available error.
 
-`grep` is literal substring search, not regex. Its default total match cap is `grep_max_count=1000`; a call can override it with `max_count`, and `None` disables the default. The asynchronous protocol wrapper applies a wait timeout and enforces the requested cap even if an older concrete backend does not accept `max_count`. For actual regex, the `grep` description recommends `rg` through `execute` only if execution is available.
+`grep` performs literal substring search, not regex. `grep_max_count` defaults to 1000 total matches, may be overridden per call with `max_count`, and can be disabled with `None`. The asynchronous protocol wrapper applies a wait timeout and the requested total cap even when an older backend lacks a `max_count` parameter. Its description recommends `rg` through `execute` for genuine regex only when execution is active.
 
-Large results from tools outside the filesystem set can be evicted beneath the backend artifacts root so the model sees a preview and file reference. `ls`, `glob`, `grep`, `read_file`, `edit_file`, `write_file`, and `delete` are excluded because they truncate themselves, have awkward reread behavior, or provide compact confirmations. Large human messages follow a related lifecycle: the full message remains in state while the request receives a tagged preview and filesystem reference.
+## Artifact reads and context limits
+
+Filesystem middleware offloads oversized text tool results to `<artifacts_root>/large_tool_results/<sanitized-tool-call-id>` and replaces their text with a head-and-tail preview and a `read_file` instruction. For a non-composite backend, this prefix starts at `/`; `CompositeBackend.artifacts_root` selects a different root. If writing the offload fails, the original message is retained. Text is measured and stored while non-text message blocks are preserved in the replacement, so the model can recover the full text through paginated `read_file` without losing multimodal context.
+
+The middleware excludes `ls`, `glob`, `grep`, `read_file`, `edit_file`, `write_file`, and `delete` from generic result eviction because those tools already truncate their own output or return compact confirmations. Some `BaseSandbox` implementations can instead capture execution output at its source, but only when `execute` and `read_file` resolve to the same sandbox filesystem; otherwise normal execution and generic eviction apply. Large human messages use a related lifecycle: the full message stays in state while the model request receives a tagged preview and filesystem reference.
 
 ## Shell execution and path routing
 
-`LocalShellBackend` is execution-capable because it extends `FilesystemBackend` and implements `SandboxBackendProtocol`, but its name must not be read as a security guarantee. It runs `subprocess.run(..., shell=True)` directly on the local host with the user's permissions. `virtual_mode` restricts filesystem-tool path mapping only; it does not confine shell commands. Treat it as appropriate for trusted local development, not untrusted or multi-tenant production workloads, and pair it with HITL when used.
+`LocalShellBackend` implements `SandboxBackendProtocol`, but its name is not a security guarantee. It calls `subprocess.run(..., shell=True)` directly on the host with the user's permissions. `virtual_mode` maps **filesystem-tool paths** beneath `root_dir`; it does not restrict shell commands. This backend is therefore not a sandbox or a filesystem-security boundary. Its source recommends dedicated trusted development environments and HITL rather than production, multi-tenant, or untrusted-input use.
 
-Its default command timeout is 120 seconds and its output is capped at 100,000 bytes by default. It runs commands with `root_dir` as the working directory, combines stdout and stderr, reports nonzero exit codes, and marks capped output as truncated. Middleware additionally validates a requested command timeout against its positive `max_execute_timeout` limit, which defaults to one hour.
+Its default command timeout is 120 seconds and output cap is 100,000 bytes. Commands use `root_dir` as their working directory, combine stdout and stderr, record nonzero exits, and mark capped output as truncated. Middleware separately rejects a requested timeout over positive `max_execute_timeout`, which defaults to one hour. A command which ran receives `ToolMessage.status="success"` even with a nonzero exit; consumers must inspect `ToolMessage.artifact.exit_code` rather than `status` to detect command failure. Validation and unsupported-backend errors instead use error status and have no execution artifact.
 
-In a `CompositeBackend`, file-tool paths can be virtual routes while `execute` runs only on the default backend's shell. The middleware does not rewrite a command: if the default is `LocalShellBackend`, it supplies the model prefix substitutions for local `FilesystemBackend` routes; routes on remote/sandbox defaults or store-backed routes have no shell mapping and must be accessed through file tools.
+In a `CompositeBackend`, `execute` runs on the default backend's shell. File-tool paths may be virtual routes, so the middleware supplies model guidance rather than rewriting commands. A local-shell default can map a routed `FilesystemBackend` prefix to a host path; routes on remote or sandbox defaults and store-backed routes have no such mapping and must be accessed through file tools.
 
 ## Permissions and HITL are separate from visibility
 
-`FilesystemPermission` rules are enforced inside filesystem tool implementations, not by removing schemas. Rules use wcmatch operation-and-path matching and return the first matching `allow`, `deny`, or `interrupt` decision. Denied operations return an error, and denied paths are filtered from list and search results.
+`FilesystemPermission` rules are enforced inside filesystem tool implementations, not by removing tool schemas. Rules use wcmatch operation-and-path matching and return the first matching `allow`, `deny`, or `interrupt` outcome. A deny yields an error; list and search tools also filter denied paths from their results.
 
-Exact-path tools (`read_file`, `write_file`, `edit_file`) test their one target. Bulk tools (`ls`, `glob`, `grep`, `delete`) must interrupt when their search subtree may overlap an anchored protected prefix. A pathless bulk call such as `grep(path=None)` conservatively fires for any relevant interrupt rule; `glob` also considers an absolute pattern that can redirect its search outside the supplied path. Graph assembly converts interrupt-mode permission rules into predicates for `HumanInTheLoopMiddleware`, which owns pausing and approval. A preceding deny wins for exact-path calls, so a denial does not become an approval request.
+Exact-path tools—`read_file`, `write_file`, and `edit_file`—test their one target. Bulk tools—`ls`, `glob`, `grep`, and `delete`—must interrupt when their search subtree could overlap an anchored protected prefix. A pathless bulk request such as `grep(path=None)` conservatively fires for any relevant interrupt rule. `glob` also checks patterns that can redirect the search outside the supplied path. Graph assembly translates interrupt-mode permission rules into per-call predicates for `HumanInTheLoopMiddleware`; it offers approve, edit, reject, and respond decisions. For exact paths, an earlier deny wins, so a denied call does not turn into an approval request.
 
-Permission patterns must start with `/` and cannot contain `..` or `~`. Permissions combined with an execution-capable backend are rejected unless every rule is scoped to routes, because arbitrary shell commands cannot be governed by tool-level filesystem permissions. This protects against mistaking path policy for a shell sandbox.
+Permission patterns must start with `/` and cannot contain `..` or `~`. Permissions with an execution-capable backend are rejected unless every rule path is scoped to routes: tool-level filesystem permissions do not govern arbitrary `execute` commands. This is deliberately a limitation, preventing path rules from being mistaken for shell isolation.
 
-## Focused behavioral tests and operational guidance
+## dcode file-operation presentation
 
-The state-backend integration tests demonstrate that two parallel `write_file` calls merge file updates correctly, ordinary edits replace one or all matching occurrences, and invalid edit or traversal inputs become tool errors rather than crashing the graph. They also document an intentional unresolved boundary: parallel `edit_file` calls to the same file are marked `xfail` because reducers and backends can race; prompt or application logic should avoid them until explicit rejection/serialization exists.
+The dcode UI tracks `read_file`, `write_file`, `edit_file`, and `delete` calls to present operation metrics and diffs. For writes, edits, and deletes it attempts to capture the prior content and, after a successful write or edit, reads the resulting content back. If either image is unavailable, the display records a specific outcome rather than presenting a fabricated diff; an unreadable post-image takes precedence because the resulting file state is unverified. Changes only in line terminators are also identified as having no line-level diff.
 
-When troubleshooting, first identify the layer:
+dcode suppresses diff/content rendering for a filename-based set of common credential names, `.env` variants, and private-key or keystore suffixes. This is a best-effort display safeguard, not access control or content inspection: a secret in an unrecognized filename can still render. An unparsable filename is treated as sensitive to fail closed at that rendering gate.
+
+## Focused tests and operational guidance
+
+State-backend integration tests demonstrate that parallel `write_file` calls merge independent file updates, ordinary edits replace one or all matching occurrences, and invalid edit or traversal inputs become `ToolMessage` errors rather than crashing the graph. Parallel `edit_file` calls to the same file are deliberately `xfail`: reducers and backends can race, so callers should avoid parallel edits to a shared target until serialization or explicit rejection is implemented.
+
+When troubleshooting, identify the layer first:
 
 1. **Absent from model choices:** inspect the filesystem `tools=` list, installed middleware, profile exclusions, extension collisions, and MCP server status.
-2. **`execute` or `delete` absent:** inspect backend capability. An allowlist cannot manufacture a missing implementation.
-3. **Visible but rejected or paused:** distinguish exclusion, backend error, filesystem denial, and HITL interruption; they have different owners.
+2. **`execute` or `delete` absent:** inspect backend capability; an allowlist cannot create an implementation.
+3. **Visible but rejected or paused:** distinguish profile exclusion, backend error, filesystem denial, and HITL interruption; each has a different owner.
 4. **Search seems incomplete:** inspect `truncated`, then narrow the path or pattern.
-5. **Shell can’t see a file-tool path:** inspect composite route guidance; use file tools for mounts without a host mapping.
+5. **An offloaded result is needed:** follow its file reference with paginated `read_file`.
+6. **Shell cannot see a file-tool path:** inspect composite route guidance; use file tools for mounts without a host mapping.
 
 ## Related pages
 
 - [Backends](backends.md) — backend implementations, routing, and sandbox capability.
-- [Middleware catalog](middleware-catalog.md) — middleware responsibilities and ordering.
+- [Context management](context-management.md) — message eviction and context lifecycle.
 - [Permissions & HITL](permissions-hitl.md) — approval policy and interrupts.
-- [Sandbox partners](../integrations/sandbox-partners.md) — execution-capable backend integrations.
+- [Security](../operations/security.md) — operational security guidance.
+- [Build a Deep Agent](../workflows/build-a-deep-agent.md) — agent construction and customization.
